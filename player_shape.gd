@@ -8,6 +8,9 @@ var ShapeGrower: CollisionPolygon2D
 var is_on_floor: bool = false
 
 func _ready():
+	refresh()
+	
+func refresh():
 	ShapeGrower = get_node("ShapeGrower")
 	ShapeShower = get_node("ShapeShower")
 	ShapeGrower.polygon = shape
@@ -21,7 +24,6 @@ func _integrate_forces(state: PhysicsDirectBodyState2D):
 	is_on_floor = false
 	var normal = Vector2.ZERO
 	var best_dot = max_floor_angle
-	var contact_count = state.get_contact_count()
 	for i in state.get_contact_count():
 		var n := state.get_contact_local_normal(i)
 		var d := n.dot(Vector2.UP)

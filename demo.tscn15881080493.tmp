@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://bb2ii2g1rvvd5"]
+
+[ext_resource type="PackedScene" uid="uid://byin1vaukw66e" path="res://player_shape.tscn" id="1_5hfv0"]
+[ext_resource type="Texture2D" uid="uid://bhc20xwmiilef" path="res://icon.svg" id="2_0bhed"]
+[ext_resource type="Script" uid="uid://4ecdvqh35am" path="res://canvas.gd" id="2_m0rpm"]
+
+[node name="Node2D" type="Node2D" unique_id=381469434]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1520139335]
+position = Vector2(0, 303)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1024521080]
+polygon = PackedVector2Array(399, 476, 463, 661, 607, 669, 618, 422, 738.77344, 419.5713, 753, 458, 800, 479, 849, 462, 865.17804, 417.0293, 1165, 411, 1158, 710, -63, 699, -10, -116, 1, 662)
+
+[node name="ShapeShower" type="Polygon2D" parent="StaticBody2D" unique_id=1323349329]
+color = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(399, 476, 463, 661, 607, 669, 618, 422, 738.77344, 419.5713, 753, 458, 800, 479, 849, 462, 865.17804, 417.0293, 1165, 411, 1158, 710, -63, 699, -2, -112, -2, 667)
+
+[node name="Player_Shape" parent="." unique_id=1143244892 instance=ExtResource("1_5hfv0")]
+position = Vector2(266, 453)
+
+[node name="Canvas" type="CanvasLayer" parent="." unique_id=1561633072]
+script = ExtResource("2_m0rpm")
+drawing_size_height = null
+drawing_size_width = null
+drawing_origin_x = null
+drawing_origin_y = null
+
+[node name="Frame" type="ColorRect" parent="Canvas" unique_id=1151199407]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.48570347, 0.48570353, 0.48570347, 1)
+
+[node name="DrawableArea" type="ColorRect" parent="Canvas" unique_id=41139923]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Line2D" type="Line2D" parent="Canvas" unique_id=1343482307]
+
+[node name="Cursor" type="Sprite2D" parent="Canvas" unique_id=1250358103]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_0bhed")
+
+[node name="Confirm" type="Button" parent="Canvas" unique_id=1519148672]
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="Dial" type="Sprite2D" parent="Canvas" unique_id=818260080]
+position = Vector2(-193, -29)
+texture = ExtResource("2_0bhed")
