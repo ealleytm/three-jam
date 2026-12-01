@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://byin1vaukw66e"]
+
+[ext_resource type="Script" uid="uid://do6pr1q3jdgc7" path="res://player_shape.gd" id="1_wx1r2"]
+
+[node name="Player_Shape" type="RigidBody2D" unique_id=1143244892]
+center_of_mass_mode = 1
+can_sleep = false
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_wx1r2")
+shape = PackedVector2Array(0, 0, 0, 50, 50, 50, 50, 0)
+
+[node name="ShapeShower" type="Polygon2D" parent="." unique_id=186734315]
+color = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(0, 0, 50, 0, 50, 50, 0, 50)
+
+[node name="ShapeGrower" type="CollisionPolygon2D" parent="." unique_id=875880492]
+polygon = PackedVector2Array(0, 0, 50, 0, 50, 50, 0, 50)

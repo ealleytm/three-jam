@@ -1,25 +1,64 @@
 extends RigidBody2D
 
 @export var shape: PackedVector2Array
+@export_range(0.0, 1.0) var max_floor_angle = 0.5
 
 var ShapeShower: Polygon2D
 var ShapeGrower: CollisionPolygon2D
+var is_on_floor: bool = false
 
 func _ready():
 	ShapeGrower = get_node("ShapeGrower")
 	ShapeShower = get_node("ShapeShower")
 	ShapeGrower.polygon = shape
 	ShapeShower.polygon = shape
+	center_of_mass = calculate_centroid(shape)
 
-const SPEED = 7000.0
-const JUMP_VELOCITY = -1600.0
+const SPEED = 400.0
+const JUMP_VELOCITY = -700.0
 
-func _physics_process(delta):
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-		apply_central_force(Vector2(0.0, JUMP_VELOCITY))
+func _integrate_forces(state: PhysicsDirectBodyState2D):
+	is_on_floor = false
+	var normal = Vector2.ZERO
+	var best_dot = max_floor_angle
+	var contact_count = state.get_contact_count()
+	for i in state.get_contact_count():
+		var n := state.get_contact_local_normal(i)
+		var d := n.dot(Vector2.UP)
+		if d > best_dot:
+			best_dot = d
+			normal = n
 	var direction = Input.get_axis("ui_left", "ui_right")
-	if direction:
-		add_constant_torque(direction * SPEED)
+	is_on_floor = normal != Vector2.ZERO
+	if is_on_floor:
+		var tangent := Vector2(-normal.y, normal.x)
+		var normal_speed := state.linear_velocity.dot(normal)
+		if direction != 0.0:
+			state.linear_velocity = tangent * direction * SPEED + normal * normal_speed
+		if Input.is_action_just_pressed("ui_accept"):
+			state.linear_velocity.y += JUMP_VELOCITY
 
-func is_on_floor():
-	return true
+	
+func calculate_area(mesh_vertices: PackedVector2Array) -> float:
+	var result := 0.0
+	var num_vertices := mesh_vertices.size()
+	
+	for q in range(num_vertices):
+		var p = (q - 1 + num_vertices) % num_vertices
+		result += mesh_vertices[q].cross(mesh_vertices[p])
+	
+	return result * 0.5
+
+func calculate_centroid(mesh_vertices: PackedVector2Array) -> Vector2:
+	var centroid = Vector2()
+	var area = calculate_area(mesh_vertices)
+	var num_vertices = mesh_vertices.size()
+	var factor = 0.0
+
+	for q in range(num_vertices):
+		var p = (q - 1 + num_vertices) % num_vertices
+		factor = mesh_vertices[q].cross(mesh_vertices[p])
+		centroid += (mesh_vertices[q] + mesh_vertices[p]) * factor
+
+	centroid /= (6.0 * area)
+	return centroid.abs()
