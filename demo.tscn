@@ -1,17 +1,18 @@
 [gd_scene format=3 uid="uid://bb2ii2g1rvvd5"]
 
 [ext_resource type="PackedScene" uid="uid://byin1vaukw66e" path="res://player_shape.tscn" id="1_5hfv0"]
+[ext_resource type="Texture2D" uid="uid://bhc20xwmiilef" path="res://icon.svg" id="2_0bhed"]
 [ext_resource type="Script" uid="uid://4ecdvqh35am" path="res://canvas.gd" id="2_m0rpm"]
 
 [node name="Node2D" type="Node2D" unique_id=381469434]
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1520139335]
+[node name="Ground" type="StaticBody2D" parent="." unique_id=1520139335]
 position = Vector2(0, 303)
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1024521080]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Ground" unique_id=1024521080]
 polygon = PackedVector2Array(399, 476, 463, 661, 607, 669, 618, 422, 738.77344, 419.5713, 753, 458, 800, 479, 849, 462, 865.17804, 417.0293, 1165, 411, 1158, 710, -63, 699, -10, -116, 1, 662)
 
-[node name="ShapeShower" type="Polygon2D" parent="StaticBody2D" unique_id=1323349329]
+[node name="ShapeShower" type="Polygon2D" parent="Ground" unique_id=1323349329]
 color = Color(1, 0, 1, 1)
 polygon = PackedVector2Array(399, 476, 463, 661, 607, 669, 618, 422, 738.77344, 419.5713, 753, 458, 800, 479, 849, 462, 865.17804, 417.0293, 1165, 411, 1158, 710, -63, 699, -2, -112, -2, 667)
 
@@ -47,3 +48,7 @@ offset_bottom = 8.0
 [node name="Line2D2" type="Line2D" parent="Canvas" unique_id=1884229510]
 width = 1.0
 default_color = Color(1, 0, 0, 1)
+
+[node name="Cursor" type="Sprite2D" parent="Canvas" unique_id=1648466280]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_0bhed")

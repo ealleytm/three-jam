@@ -2,6 +2,7 @@ extends CanvasLayer
 
 var drawable_area : ColorRect
 var player : RigidBody2D
+var cursor : Sprite2D
 
 var line_grabbed : bool = false
 var first_point : bool = true
@@ -9,13 +10,14 @@ var ref_rect : Rect2
 var mouse_pos : Vector2
 var line : Line2D
 
-@export_range(0, 1000) var drawing_size_height = 500
+@export_range(0, 1000) var drawing_size_height = 100
 @export_range(0, 1000) var drawing_size_width = 500
-@export_range(0, 1000) var drawing_origin_x = 250
-@export_range(0, 1000) var drawing_origin_y = 250
+@export_range(0, 1000) var drawing_origin_x = 150
+@export_range(0, 1000) var drawing_origin_y = 650
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	cursor = get_node("Cursor")
 	drawable_area = get_node("DrawableArea")
 	line = get_node("Line2D")
 	player = %Player_Shape
@@ -29,14 +31,16 @@ func _ready():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
 	mouse_pos = get_viewport().get_mouse_position()
-	if ref_rect.has_point(mouse_pos):
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	cursor.visible = false
+	if ref_rect.has_point(mouse_pos) && visible == true:
 		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+		cursor.visible = true
+		cursor.position = mouse_pos
 		if Input.is_action_just_pressed("click"):
 			handle_click()
 		if !line.closed && line.get_point_count() > 0:
 			line.set_point_position(line.get_point_count() - 1, check_intersections(mouse_pos))
-	else:
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func reset():
 	first_point = true
