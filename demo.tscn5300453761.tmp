@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bb2ii2g1rvvd5"]
+
+[ext_resource type="Script" uid="uid://do6pr1q3jdgc7" path="res://player_shape.gd" id="1_5hfv0"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_al877"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_5hfv0"]
+
+[node name="Node2D" type="Node2D" unique_id=381469434]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1520139335]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1024521080]
+polygon = PackedVector2Array(399, 476, 463, 661, 607, 669, 618, 422, 738.77344, 419.5713, 753, 458, 800, 479, 849, 462, 865.17804, 417.0293, 1165, 411, 1158, 710, -63, 699)
+
+[node name="ShapeShower" type="Polygon2D" parent="StaticBody2D" unique_id=1323349329]
+color = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(399, 476, 463, 661, 607, 669, 618, 422, 738.77344, 419.5713, 753, 458, 800, 479, 849, 462, 865.17804, 417.0293, 1165, 411, 1158, 710, -63, 699)
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=94652481]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=1627084169]
+shape = SubResource("CircleShape2D_al877")
+
+[node name="Player_Shape" type="RigidBody2D" parent="." unique_id=484972804]
+position = Vector2(484, 135)
+physics_material_override = SubResource("PhysicsMaterial_5hfv0")
+script = ExtResource("1_5hfv0")
+
+[node name="ShapeShower" type="Polygon2D" parent="Player_Shape" unique_id=85453400]
+color = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(0, 0, 50, 0, 50, 50, 0, 50)
+
+[node name="ShapeGrower" type="CollisionPolygon2D" parent="Player_Shape" unique_id=917127483]
+polygon = PackedVector2Array(0, 0, 50, 0, 50, 50, 0, 50)

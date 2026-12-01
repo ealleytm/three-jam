@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bb2ii2g1rvvd5"]
+
+[ext_resource type="Script" uid="uid://do6pr1q3jdgc7" path="res://player_shape.gd" id="1_5hfv0"]
+
+[node name="Node2D" type="Node2D" unique_id=381469434]
+
+[node name="Shape" type="CharacterBody2D" parent="." unique_id=357215213]
+position = Vector2(50, 200)
+script = ExtResource("1_5hfv0")
+
+[node name="ShapeShower" type="Polygon2D" parent="Shape" unique_id=85453400]
+color = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(0, 0, 50, 0, 50, 50, 0, 50)
+
+[node name="ShapeGrower" type="CollisionPolygon2D" parent="Shape" unique_id=917127483]
+polygon = PackedVector2Array(0, 0, 50, 0, 50, 50, 0, 50)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1520139335]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1024521080]
+polygon = PackedVector2Array(13, 603, 1162, 599, 1158, 710, -63, 699)
