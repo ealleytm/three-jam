@@ -52,6 +52,8 @@ func reset():
 	line_grabbed = false
 	line.clear_points()
 	points.clear()
+	line.add_point(Vector2.ZERO)
+	line.add_point(Vector2.ZERO)
 	intersecting_line_index = 0
 	
 func reboot():
@@ -100,3 +102,7 @@ func check_intersections(target: Vector2) -> Vector2:
 func build_new_polygon():
 	for i in range(intersecting_line_index, line.get_point_count()):
 		points.append(line.points[i])
+
+
+func _on_player_shape_restart():
+	reboot()

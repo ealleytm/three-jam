@@ -2,18 +2,31 @@ extends RigidBody2D
 
 @export var shape: PackedVector2Array
 @export_range(0.0, 1.0) var max_floor_angle = 0.5
+@export var color : Color
+@export var dead_color : Color
+@export var TTK : float = 3.0
 
+var restartTime: float = 1.0
 var ShapeShower: Polygon2D
 var ShapeGrower: CollisionPolygon2D
 var is_on_floor: bool = false
+var timer: Timer
+var dying = false
+
+signal restart
 
 func _ready():
 	ShapeGrower = get_node("ShapeGrower")
 	ShapeShower = get_node("ShapeShower")
 	ShapeGrower.polygon = shape
 	ShapeShower.polygon = shape
+	freeze = true
+	dying = false
 	
 func new_shape(new_shape):
+	visible = true
+	freeze = false
+	ShapeShower.color = color
 	shape.clear()
 	var centroid = calculate_centroid(new_shape)
 	for i in new_shape.size():
@@ -24,9 +37,29 @@ func new_shape(new_shape):
 	angular_velocity = 0.0
 	ShapeGrower.polygon = shape
 	ShapeShower.polygon = shape
+	await get_tree().create_timer(TTK).timeout
+	dying = true
+	await get_tree().create_timer(restartTime).timeout
+	emit_signal("restart")
 
 const SPEED = 400.0
 const JUMP_VELOCITY = -700.0
+
+func die():
+	set_deferred("freeze", true)
+	visible = false
+	var body = StaticBody2D.new()
+	body.global_transform = global_transform
+	var poly = Polygon2D.new()
+	poly.color = dead_color
+	poly.polygon = shape
+	poly.z_index = 999
+	var poly_col = CollisionPolygon2D.new()
+	poly_col.polygon = shape
+	body.add_child(poly)
+	body.add_child(poly_col)
+	get_tree().root.add_child.call_deferred(body)
+	dying = false
 
 func _integrate_forces(state: PhysicsDirectBodyState2D):
 	is_on_floor = false
@@ -47,6 +80,8 @@ func _integrate_forces(state: PhysicsDirectBodyState2D):
 			state.linear_velocity = tangent * direction * SPEED + normal * normal_speed
 		if Input.is_action_just_pressed("ui_accept"):
 			state.linear_velocity.y += JUMP_VELOCITY
+	if is_on_floor && dying:
+		die()
 
 	
 func calculate_area(mesh_vertices: PackedVector2Array) -> float:
