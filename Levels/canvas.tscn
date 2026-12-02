@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://cw3dcok0am1p"]
+
+[ext_resource type="Script" uid="uid://4ecdvqh35am" path="res://canvas.gd" id="1_pfdkn"]
+[ext_resource type="Texture2D" uid="uid://dhuiqqai4pja5" path="res://cursor_game.png" id="2_pfdkn"]
+[ext_resource type="FontFile" uid="uid://20vkfdti1ks8" path="res://KumbhSans-VariableFont_YOPQ,wght.ttf" id="3_15w7l"]
+
+[sub_resource type="Curve" id="Curve_m0rpm"]
+_data = [Vector2(0, 0.23595512), 0.0, 0.0, 0, 0, Vector2(1, 0.82022476), -1.8476903, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_k4n84"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_15w7l"]
+
+[node name="Canvas" type="CanvasLayer" unique_id=1543081553]
+script = ExtResource("1_pfdkn")
+
+[node name="Frame" type="ColorRect" parent="." unique_id=884415005]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.019607844, 0.003921569, 1)
+
+[node name="DrawableArea" type="ColorRect" parent="." unique_id=1805431838]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 515.0
+offset_top = 336.0
+offset_right = -87.0
+offset_bottom = -305.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.93333334, 0.9254902, 0.8784314, 1)
+
+[node name="Line2D" type="Line2D" parent="." unique_id=887502733]
+points = PackedVector2Array(-500, 0, -500, 0)
+width = 8.0
+width_curve = SubResource("Curve_m0rpm")
+default_color = Color(0, 0.019607844, 0.003921569, 1)
+joint_mode = 1
+end_cap_mode = 2
+antialiased = true
+
+[node name="Confirm" type="Button" parent="." unique_id=1196226099]
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="Cursor" type="Sprite2D" parent="." unique_id=1382589689]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_pfdkn")
+
+[node name="LineEdit" type="LineEdit" parent="." unique_id=442196905]
+offset_left = 379.0
+offset_top = 409.0
+offset_right = 634.0
+offset_bottom = 470.0
+theme_override_colors/font_color = Color(0.93333334, 0.9254902, 0.8784314, 1)
+theme_override_fonts/font = ExtResource("3_15w7l")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxEmpty_k4n84")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_15w7l")
+text = "..."
+expand_to_text_length = true
+flat = true
+select_all_on_focus = true
+caret_blink = true
+
+[node name="Line2D" type="Line2D" parent="LineEdit" unique_id=440178267]
+position = Vector2(0, 45)
+points = PackedVector2Array(0, 0, 150, 0)
+width = 1.0
+default_color = Color(0.93333334, 0.9254902, 0.8784314, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1671527630]
+offset_left = 151.0
+offset_top = 424.0
+offset_right = 373.0
+offset_bottom = 455.0
+theme_override_colors/font_color = Color(0.93333334, 0.9254902, 0.8784314, 1)
+theme_override_fonts/font = ExtResource("3_15w7l")
+theme_override_font_sizes/font_size = 24
+text = "This shape is named"
+
+[connection signal="text_submitted" from="LineEdit" to="." method="_on_line_edit_text_submitted"]
