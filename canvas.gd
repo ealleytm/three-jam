@@ -32,7 +32,7 @@ func _ready():
 	drawable_area = get_node("DrawableArea")
 	drawable_area.size = Vector2(drawing_size_width, drawing_size_height)
 	drawable_area.position = Vector2(drawing_origin_x, drawing_origin_y)
-	drawable_area.rotation = drawing_rotation
+	drawable_area.rotation_degrees = drawing_rotation
 	drawable_area.color = drawing_color
 	line = get_node("Line2D")
 	input = get_node("LineEdit")
