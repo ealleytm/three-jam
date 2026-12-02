@@ -7,13 +7,13 @@ var input : LineEdit
 
 var line_grabbed : bool = false
 var first_point : bool = true
-var ref_rect : Rect2
 var mouse_pos : Vector2
 var line : Line2D
 var points : PackedVector2Array
 var intersecting_line_index : int
 var accepting_input : bool = true
 var text_edited : bool = false
+var mouse_present : bool = false
 var shape_name
 signal shape_named
 
@@ -37,8 +37,6 @@ func _ready():
 	line = get_node("Line2D")
 	input = get_node("LineEdit")
 	player = %Player_Shape
-	ref_rect.size = drawable_area.size
-	ref_rect.position = drawable_area.position
 	intersecting_line_index = 0
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -46,7 +44,7 @@ func _process(_delta):
 	mouse_pos = get_viewport().get_mouse_position()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	cursor.visible = false
-	if ref_rect.has_point(mouse_pos) && visible == true:
+	if mouse_present && visible == true:
 		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 		cursor.visible = true
 		cursor.position = mouse_pos
@@ -116,17 +114,13 @@ func build_new_polygon():
 	for i in range(intersecting_line_index, line.get_point_count()):
 		points.append(line.points[i])
 
-
 func _on_player_shape_restart():
 	reboot()
-
 
 func _on_line_edit_text_submitted(new_text : String):
 	if (!new_text.is_empty() && new_text != "..."):
 		shape_name = new_text
 		emit_signal("shape_named")
-	
-
 
 func _on_button_pressed():
 	if (!input.text.is_empty() && input.text != "..."):
@@ -135,3 +129,9 @@ func _on_button_pressed():
 
 func _on_line_edit_text_changed(new_text):
 	text_edited = true
+
+func _on_drawable_area_mouse_entered():
+	mouse_present = true
+
+func _on_drawable_area_mouse_exited():
+	mouse_present = false

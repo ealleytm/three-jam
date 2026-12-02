@@ -134,6 +134,8 @@ theme_override_styles/disabled = SubResource("StyleBoxEmpty_6fpbd")
 theme_override_styles/focus = SubResource("StyleBoxFlat_gxmxl")
 text = "happy birthday!"
 
+[connection signal="mouse_entered" from="DrawableArea" to="." method="_on_drawable_area_mouse_entered"]
+[connection signal="mouse_exited" from="DrawableArea" to="." method="_on_drawable_area_mouse_exited"]
 [connection signal="text_changed" from="LineEdit" to="." method="_on_line_edit_text_changed"]
 [connection signal="text_submitted" from="LineEdit" to="." method="_on_line_edit_text_submitted"]
 [connection signal="pressed" from="LineEdit/Button" to="." method="_on_button_pressed"]
