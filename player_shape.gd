@@ -8,14 +8,22 @@ var ShapeGrower: CollisionPolygon2D
 var is_on_floor: bool = false
 
 func _ready():
-	refresh()
-	
-func refresh():
 	ShapeGrower = get_node("ShapeGrower")
 	ShapeShower = get_node("ShapeShower")
 	ShapeGrower.polygon = shape
 	ShapeShower.polygon = shape
-	center_of_mass = calculate_centroid(shape)
+	
+func new_shape(new_shape):
+	shape.clear()
+	var centroid = calculate_centroid(new_shape)
+	for i in new_shape.size():
+		shape.append(new_shape[i] - centroid)
+	global_position = centroid
+	rotation = 0.0
+	linear_velocity = Vector2.ZERO
+	angular_velocity = 0.0
+	ShapeGrower.polygon = shape
+	ShapeShower.polygon = shape
 
 const SPEED = 400.0
 const JUMP_VELOCITY = -700.0
@@ -63,4 +71,4 @@ func calculate_centroid(mesh_vertices: PackedVector2Array) -> Vector2:
 		centroid += (mesh_vertices[q] + mesh_vertices[p]) * factor
 
 	centroid /= (6.0 * area)
-	return centroid.abs()
+	return centroid

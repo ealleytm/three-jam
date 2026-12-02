@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://cw3dcok0am1p"]
+
+[ext_resource type="Script" uid="uid://4ecdvqh35am" path="res://canvas.gd" id="1_pfdkn"]
+[ext_resource type="Texture2D" uid="uid://bhc20xwmiilef" path="res://icon.svg" id="2_15w7l"]
+
+[sub_resource type="Curve" id="Curve_m0rpm"]
+_data = [Vector2(0, 0.23595512), 0.0, 0.0, 0, 0, Vector2(1, 0.82022476), -1.8476903, 0.0, 0, 0]
+point_count = 2
+
+[node name="Canvas" type="CanvasLayer" unique_id=1543081553]
+script = ExtResource("1_pfdkn")
+
+[node name="Frame" type="ColorRect" parent="." unique_id=884415005]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.019607844, 0.003921569, 1)
+
+[node name="DrawableArea" type="ColorRect" parent="." unique_id=1805431838]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.93333334, 0.9254902, 0.8784314, 1)
+
+[node name="Line2D" type="Line2D" parent="." unique_id=887502733]
+points = PackedVector2Array(-500, 0, -500, 0)
+width = 8.0
+width_curve = SubResource("Curve_m0rpm")
+default_color = Color(0, 0.019607844, 0.003921569, 1)
+joint_mode = 1
+end_cap_mode = 2
+antialiased = true
+
+[node name="Confirm" type="Button" parent="." unique_id=1196226099]
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="Cursor" type="Sprite2D" parent="." unique_id=1382589689]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_15w7l")

@@ -9,13 +9,18 @@ var first_point : bool = true
 var ref_rect : Rect2
 var mouse_pos : Vector2
 var line : Line2D
+var points : PackedVector2Array
+var intersecting_line_index : int
+var pause : bool = false
 
 @export_range(0, 1000) var drawing_size_height = 100
 @export_range(0, 1000) var drawing_size_width = 500
 @export_range(0, 1000) var drawing_origin_x = 150
 @export_range(0, 1000) var drawing_origin_y = 650
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	visible = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	cursor = get_node("Cursor")
 	drawable_area = get_node("DrawableArea")
@@ -25,8 +30,8 @@ func _ready():
 	drawable_area.position = Vector2(drawing_origin_x, drawing_origin_y)
 	ref_rect.size = drawable_area.size
 	ref_rect.position = drawable_area.position
-	line.default_color = Color.RED
-	line.width = 5.0
+	intersecting_line_index = 0
+
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
@@ -37,31 +42,39 @@ func _process(_delta):
 		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 		cursor.visible = true
 		cursor.position = mouse_pos
-		if Input.is_action_just_pressed("click"):
+		if !pause && Input.is_action_pressed("click") && mouse_pos.distance_to(line.get_point_position(line.get_point_count() - 2)) > 10.0:
 			handle_click()
-		if !line.closed && line.get_point_count() > 0:
+		if !first_point:
 			line.set_point_position(line.get_point_count() - 1, check_intersections(mouse_pos))
 
 func reset():
 	first_point = true
 	line_grabbed = false
 	line.clear_points()
+	points.clear()
+	intersecting_line_index = 0
+	
+func reboot():
+	pause = false
+	visible = true
 
 func handle_click():
 	if first_point:
 		first_point = false
-		line.add_point(mouse_pos)
-		line.add_point(mouse_pos)
+		line.set_point_position(0, mouse_pos)
+		line.set_point_position(1, mouse_pos)
 	else:
 		var valid_pos = check_intersections(mouse_pos)
 		if valid_pos != mouse_pos:
-			line.closed = true
 			line.set_point_position(0, valid_pos)
-			player.shape = line.points
-			player.refresh()
+			build_new_polygon()
+			print(points)
+			player.new_shape(points)
 			visible = false
+			pause = true
 			reset()
-		line.add_point(valid_pos)
+		else:
+			line.add_point(valid_pos)
 		
 func check_intersections(target: Vector2) -> Vector2:
 	var count = line.get_point_count()
@@ -79,6 +92,11 @@ func check_intersections(target: Vector2) -> Vector2:
 			if dist < closest_dist:
 				closest_dist = dist
 				closest_hit = hit
+				intersecting_line_index = i + 1
 	if closest_hit != null:
 		return closest_hit
 	return target
+	
+func build_new_polygon():
+	for i in range(intersecting_line_index, line.get_point_count()):
+		points.append(line.points[i])
