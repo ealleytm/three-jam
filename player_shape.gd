@@ -9,6 +9,8 @@ extends RigidBody2D
 var restartTime: float = 1.0
 var ShapeShower: Polygon2D
 var ShapeGrower: CollisionPolygon2D
+var timer_text: CanvasLayer
+var bell_sound: AudioStreamPlayer2D
 var is_on_floor: bool = false
 var timer: Timer
 var dying = false
@@ -18,12 +20,14 @@ signal restart
 func _ready():
 	ShapeGrower = get_node("ShapeGrower")
 	ShapeShower = get_node("ShapeShower")
+	bell_sound = get_node("BellPlayer")
+	timer_text = %Countdown
 	ShapeGrower.polygon = shape
 	ShapeShower.polygon = shape
 	freeze = true
 	dying = false
 	
-func new_shape(new_shape):
+func start_new_shape(new_shape, new_name):
 	visible = true
 	freeze = false
 	ShapeShower.color = color
@@ -37,9 +41,12 @@ func new_shape(new_shape):
 	angular_velocity = 0.0
 	ShapeGrower.polygon = shape
 	ShapeShower.polygon = shape
+	timer_text.start(new_name, TTK)
 	await get_tree().create_timer(TTK).timeout
+	ShapeShower.color = dead_color
 	dying = true
-	await get_tree().create_timer(restartTime).timeout
+	bell_sound.play()
+	await bell_sound.finished
 	emit_signal("restart")
 
 const SPEED = 400.0

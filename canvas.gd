@@ -3,6 +3,7 @@ extends CanvasLayer
 var drawable_area : ColorRect
 var player : RigidBody2D
 var cursor : Sprite2D
+var input : LineEdit
 
 var line_grabbed : bool = false
 var first_point : bool = true
@@ -11,12 +12,9 @@ var mouse_pos : Vector2
 var line : Line2D
 var points : PackedVector2Array
 var intersecting_line_index : int
-var pause : bool = false
-
-@export_range(0, 1000) var drawing_size_height = 100
-@export_range(0, 1000) var drawing_size_width = 500
-@export_range(0, 1000) var drawing_origin_x = 150
-@export_range(0, 1000) var drawing_origin_y = 650
+var accepting_input : bool = true
+var shape_name
+signal shape_named
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -25,13 +23,11 @@ func _ready():
 	cursor = get_node("Cursor")
 	drawable_area = get_node("DrawableArea")
 	line = get_node("Line2D")
+	input = get_node("LineEdit")
 	player = %Player_Shape
-	drawable_area.size = Vector2(drawing_size_width, drawing_size_height)
-	drawable_area.position = Vector2(drawing_origin_x, drawing_origin_y)
 	ref_rect.size = drawable_area.size
 	ref_rect.position = drawable_area.position
 	intersecting_line_index = 0
-
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
@@ -42,9 +38,9 @@ func _process(_delta):
 		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 		cursor.visible = true
 		cursor.position = mouse_pos
-		if !pause && Input.is_action_pressed("click") && mouse_pos.distance_to(line.get_point_position(line.get_point_count() - 2)) > 10.0:
+		if accepting_input && Input.is_action_pressed("click") && mouse_pos.distance_to(line.get_point_position(line.get_point_count() - 2)) > 10.0:
 			handle_click()
-		if !first_point:
+		if accepting_input && !first_point:
 			line.set_point_position(line.get_point_count() - 1, check_intersections(mouse_pos))
 
 func reset():
@@ -55,9 +51,12 @@ func reset():
 	line.add_point(Vector2.ZERO)
 	line.add_point(Vector2.ZERO)
 	intersecting_line_index = 0
+	accepting_input = false
+	shape_name = null
+	input.text = "..."
 	
 func reboot():
-	pause = false
+	accepting_input = true
 	visible = true
 
 func handle_click():
@@ -69,11 +68,13 @@ func handle_click():
 		var valid_pos = check_intersections(mouse_pos)
 		if valid_pos != mouse_pos:
 			line.set_point_position(0, valid_pos)
+			accepting_input = false
+			if shape_name == null:
+				await shape_named
 			build_new_polygon()
 			print(points)
-			player.new_shape(points)
+			player.start_new_shape(points, shape_name)
 			visible = false
-			pause = true
 			reset()
 		else:
 			line.add_point(valid_pos)
@@ -106,3 +107,10 @@ func build_new_polygon():
 
 func _on_player_shape_restart():
 	reboot()
+
+
+func _on_line_edit_text_submitted(new_text : String):
+	if (!new_text.is_empty() && new_text != "..."):
+		shape_name = new_text
+		emit_signal("shape_named")
+	
