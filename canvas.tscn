@@ -74,11 +74,12 @@ points = PackedVector2Array(0, 0, 150, 0)
 width = 1.0
 default_color = Color(0.93333334, 0.9254902, 0.8784314, 1)
 
-[node name="Label" type="Label" parent="." unique_id=1671527630]
-offset_left = 151.0
-offset_top = 424.0
-offset_right = 373.0
-offset_bottom = 455.0
+[node name="Label" type="Label" parent="LineEdit" unique_id=1671527630]
+layout_mode = 0
+offset_left = -228.0
+offset_top = 15.0
+offset_right = -6.0
+offset_bottom = 46.0
 theme_override_colors/font_color = Color(0.93333334, 0.9254902, 0.8784314, 1)
 theme_override_fonts/font = ExtResource("3_15w7l")
 theme_override_font_sizes/font_size = 24
