@@ -49,8 +49,8 @@ func start_new_shape(new_shape, new_name):
 	await bell_sound.finished
 	emit_signal("restart")
 
-const SPEED = 400.0
-const JUMP_VELOCITY = -700.0
+@export var SPEED = 400.0
+@export var JUMP_VELOCITY = -700.0
 
 func die():
 	set_deferred("freeze", true)
@@ -65,7 +65,7 @@ func die():
 	poly_col.polygon = shape
 	body.add_child(poly)
 	body.add_child(poly_col)
-	get_tree().root.add_child.call_deferred(body)
+	get_tree().get_current_scene().add_child.call_deferred(body)
 	dying = false
 
 func _integrate_forces(state: PhysicsDirectBodyState2D):

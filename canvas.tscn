@@ -134,8 +134,25 @@ theme_override_styles/disabled = SubResource("StyleBoxEmpty_6fpbd")
 theme_override_styles/focus = SubResource("StyleBoxFlat_gxmxl")
 text = "happy birthday!"
 
+[node name="Reset" type="Button" parent="LineEdit" unique_id=538740503]
+layout_mode = 0
+offset_left = 474.0
+offset_top = -401.0
+offset_right = 612.0
+offset_bottom = -359.0
+mouse_default_cursor_shape = 2
+theme = ExtResource("4_k4n84")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_k4n84")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gxmxl")
+theme_override_styles/hover = SubResource("StyleBoxFlat_gxmxl")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_6fpbd")
+theme_override_styles/focus = SubResource("StyleBoxFlat_gxmxl")
+text = "reset level"
+
 [connection signal="mouse_entered" from="DrawableArea" to="." method="_on_drawable_area_mouse_entered"]
 [connection signal="mouse_exited" from="DrawableArea" to="." method="_on_drawable_area_mouse_exited"]
 [connection signal="text_changed" from="LineEdit" to="." method="_on_line_edit_text_changed"]
 [connection signal="text_submitted" from="LineEdit" to="." method="_on_line_edit_text_submitted"]
 [connection signal="pressed" from="LineEdit/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="LineEdit/Reset" to="." method="_on_reset_pressed"]

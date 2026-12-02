@@ -127,7 +127,7 @@ func _on_button_pressed():
 		shape_name = input.text
 		emit_signal("shape_named")
 
-func _on_line_edit_text_changed(new_text):
+func _on_line_edit_text_changed(_new_text):
 	text_edited = true
 
 func _on_drawable_area_mouse_entered():
@@ -135,3 +135,7 @@ func _on_drawable_area_mouse_entered():
 
 func _on_drawable_area_mouse_exited():
 	mouse_present = false
+
+
+func _on_reset_pressed():
+	get_tree().reload_current_scene()
