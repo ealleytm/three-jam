@@ -16,12 +16,19 @@ var accepting_input : bool = true
 var shape_name
 signal shape_named
 
+@export_range(0, 1000) var drawing_size_height = 100
+@export_range(0, 1000) var drawing_size_width = 500
+@export_range(0, 1000) var drawing_origin_x = 150
+@export_range(0, 1000) var drawing_origin_y = 650
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	visible = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	cursor = get_node("Cursor")
 	drawable_area = get_node("DrawableArea")
+	drawable_area.size = Vector2(drawing_size_width, drawing_size_height)
+	drawable_area.position = Vector2(drawing_origin_x, drawing_origin_y)
 	line = get_node("Line2D")
 	input = get_node("LineEdit")
 	player = %Player_Shape
