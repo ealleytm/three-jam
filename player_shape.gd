@@ -78,14 +78,14 @@ func _integrate_forces(state: PhysicsDirectBodyState2D):
 		if d > best_dot:
 			best_dot = d
 			normal = n
-	var direction = Input.get_axis("ui_left", "ui_right")
+	var direction = Input.get_axis("left", "right")
 	is_on_floor = normal != Vector2.ZERO
 	if is_on_floor:
 		var tangent := Vector2(-normal.y, normal.x)
 		var normal_speed := state.linear_velocity.dot(normal)
 		if direction != 0.0:
 			state.linear_velocity = tangent * direction * SPEED + normal * normal_speed
-		if Input.is_action_just_pressed("ui_accept"):
+		if Input.is_action_just_pressed("jump"):
 			state.linear_velocity.y += JUMP_VELOCITY
 	if is_on_floor && dying:
 		die()

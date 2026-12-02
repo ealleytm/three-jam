@@ -13,6 +13,7 @@ var line : Line2D
 var points : PackedVector2Array
 var intersecting_line_index : int
 var accepting_input : bool = true
+var text_edited : bool = false
 var shape_name
 signal shape_named
 
@@ -20,6 +21,8 @@ signal shape_named
 @export_range(0, 1000) var drawing_size_width = 500
 @export_range(0, 1000) var drawing_origin_x = 150
 @export_range(0, 1000) var drawing_origin_y = 650
+@export var drawing_rotation = 0.0
+@export var drawing_color : Color
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -29,6 +32,8 @@ func _ready():
 	drawable_area = get_node("DrawableArea")
 	drawable_area.size = Vector2(drawing_size_width, drawing_size_height)
 	drawable_area.position = Vector2(drawing_origin_x, drawing_origin_y)
+	drawable_area.rotation = drawing_rotation
+	drawable_area.color = drawing_color
 	line = get_node("Line2D")
 	input = get_node("LineEdit")
 	player = %Player_Shape
@@ -61,6 +66,7 @@ func reset():
 	accepting_input = false
 	shape_name = null
 	input.text = "..."
+	text_edited = false
 	
 func reboot():
 	accepting_input = true
@@ -76,8 +82,7 @@ func handle_click():
 		if valid_pos != mouse_pos:
 			line.set_point_position(0, valid_pos)
 			accepting_input = false
-			if shape_name == null:
-				await shape_named
+			await shape_named
 			build_new_polygon()
 			print(points)
 			player.start_new_shape(points, shape_name)
@@ -121,3 +126,12 @@ func _on_line_edit_text_submitted(new_text : String):
 		shape_name = new_text
 		emit_signal("shape_named")
 	
+
+
+func _on_button_pressed():
+	if (!input.text.is_empty() && input.text != "..."):
+		shape_name = input.text
+		emit_signal("shape_named")
+
+func _on_line_edit_text_changed(new_text):
+	text_edited = true
