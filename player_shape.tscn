@@ -10,7 +10,6 @@ can_sleep = false
 contact_monitor = true
 max_contacts_reported = 4
 script = ExtResource("1_wx1r2")
-shape = PackedVector2Array(0, 0, 0, 50, 50, 50, 50, 0)
 
 [node name="ShapeShower" type="Polygon2D" parent="." unique_id=186734315]
 color = Color(0.22352941, 0.6627451, 0.85882354, 1)

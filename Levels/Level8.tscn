@@ -62,13 +62,14 @@ theme = ExtResource("3_ageof")
 theme_override_colors/font_color = Color(0.12941177, 0.5372549, 0.49411765, 1)
 text = "will die in"
 
-[node name="Countdown" type="Label" parent="CanvasGroup/Countdown" unique_id=1837772551]
-offset_left = 365.0
-offset_top = 311.0
-offset_right = 467.0
-offset_bottom = 342.0
-theme = ExtResource("3_ageof")
+[node name="Countdown" type="Label" parent="CanvasGroup/Countdown" unique_id=1235537914]
+offset_left = 362.0
+offset_top = 288.0
+offset_right = 466.0
+offset_bottom = 349.0
 theme_override_colors/font_color = Color(0.12941177, 0.5372549, 0.49411765, 1)
+theme_override_fonts/font = ExtResource("4_emr7g")
+theme_override_font_sizes/font_size = 48
 text = "3..."
 
 [node name="FlavorText" type="CanvasLayer" parent="CanvasGroup" unique_id=1074165797]
