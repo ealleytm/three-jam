@@ -2,8 +2,9 @@ extends CanvasLayer
 
 var drawable_area : ColorRect
 var player : RigidBody2D
-var cursor : Sprite2D
+var cursor : Polygon2D
 var input : LineEdit
+var drawing_overlap_check : CollisionShape2D
 
 var line_grabbed : bool = false
 var first_point : bool = true
@@ -15,6 +16,7 @@ var accepting_input : bool = true
 var text_edited : bool = false
 var mouse_present : bool = false
 var shape_name
+
 signal shape_named
 
 @export_range(0, 1000) var drawing_size_height = 100
@@ -22,7 +24,9 @@ signal shape_named
 @export_range(0, 1000) var drawing_origin_x = 150
 @export_range(0, 1000) var drawing_origin_y = 650
 @export var drawing_rotation = 0.0
-@export var drawing_color : Color
+@export var bg_color : Color
+@export var canvas_color : Color
+@export var ink_color: Color
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -30,12 +34,43 @@ func _ready():
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	cursor = get_node("Cursor")
 	drawable_area = get_node("DrawableArea")
+	drawing_overlap_check = get_node("DrawableArea/Area2D/CollisionShape2D")
 	drawable_area.size = Vector2(drawing_size_width, drawing_size_height)
 	drawable_area.position = Vector2(drawing_origin_x, drawing_origin_y)
 	drawable_area.rotation_degrees = drawing_rotation
-	drawable_area.color = drawing_color
+	get_node("Frame").color = bg_color
+	cursor.color = ink_color
+	drawing_overlap_check.shape.size = drawable_area.size
+	drawing_overlap_check.transform = drawable_area.get_transform()
 	line = get_node("Line2D")
 	input = get_node("LineEdit")
+	
+	drawable_area.color = canvas_color
+	
+	line.default_color = ink_color
+	
+	input.add_theme_color_override("font_color", canvas_color)
+	input.add_theme_color_override("font_selected_color", canvas_color)
+	input.add_theme_color_override("caret_color", canvas_color)
+	input.add_theme_color_override("selection_color", ink_color)
+	
+	var enter_button : Button = get_node("LineEdit/Button")
+	var reset_button : Button = get_node("LineEdit/Reset")
+	
+	enter_button.get_theme_stylebox("normal").border_color = canvas_color
+	enter_button.get_theme_stylebox("hover").border_color = canvas_color
+	enter_button.add_theme_color_override("font_color", canvas_color)
+	enter_button.add_theme_color_override("font_pressed_color", canvas_color)
+	enter_button.add_theme_color_override("font_hover_color", canvas_color)
+	reset_button.add_theme_color_override("font_color", canvas_color)
+	reset_button.add_theme_color_override("font_pressed_color", canvas_color)
+	reset_button.add_theme_color_override("font_hover_color", canvas_color)
+	
+	get_node("LineEdit/Label").add_theme_color_override("font_color", canvas_color)
+	
+	get_node("LineEdit/Line2D").default_color = canvas_color
+	
+	
 	player = %Player_Shape
 	intersecting_line_index = 0
 
@@ -82,7 +117,6 @@ func handle_click():
 			accepting_input = false
 			await shape_named
 			build_new_polygon()
-			print(points)
 			player.start_new_shape(points, shape_name)
 			visible = false
 			reset()
@@ -139,3 +173,13 @@ func _on_drawable_area_mouse_exited():
 
 func _on_reset_pressed():
 	get_tree().reload_current_scene()
+
+
+func _on_area_2d_body_entered(body):
+	if body.is_in_group("Player"):
+		player.set_poly_oob(true)
+
+
+func _on_area_2d_body_exited(body):
+	if body.is_in_group("Player"):
+		player.set_poly_oob(true)

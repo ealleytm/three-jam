@@ -2,7 +2,7 @@
 
 [ext_resource type="Theme" uid="uid://dqtwmr0b2w1cx" path="res://new_theme.tres" id="1_u14af"]
 [ext_resource type="Script" uid="uid://8rq2orcs6dy8" path="res://Levels/start_menu.gd" id="1_wxqrh"]
-[ext_resource type="PackedScene" uid="uid://b41my1gmpy2q4" path="res://Levels/Level1.tscn" id="2_4lsx2"]
+[ext_resource type="PackedScene" uid="uid://bqws7hgd66mca" path="res://Levels/cutscene_1.tscn" id="2_4lsx2"]
 [ext_resource type="FontFile" uid="uid://bfx7qk4qwioqx" path="res://Plaster-Regular.ttf" id="2_wxqrh"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u14af"]

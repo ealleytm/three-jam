@@ -103,17 +103,9 @@ drawing_origin_x = 218
 drawing_origin_y = 609
 drawing_rotation = 56.0
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=511451576]
-offset_left = 991.0
-offset_top = 701.0
-offset_right = 1191.0
-offset_bottom = 951.0
-rotation = 1.5707964
-color = Color(1, 1, 1, 0.29411766)
-
 [node name="LevelDoor" parent="." unique_id=1244421062 instance=ExtResource("6_ageof")]
 position = Vector2(401, 100)
-rotation = 6.2831855
+rotation = 9.424778
 color_border = Color(0.22352941, 0.6627451, 0.85882354, 1)
 color = Color(0.17254902, 0.25882354, 0.24705882, 1)
 level_to_load = ExtResource("7_emr7g")

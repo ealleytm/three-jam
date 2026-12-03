@@ -45,10 +45,10 @@ unique_name_in_owner = true
 script = ExtResource("2_lmyl5")
 
 [node name="Name" type="Label" parent="CanvasGroup/Countdown" unique_id=1811401473]
-offset_left = 252.0
-offset_top = 214.0
-offset_right = 497.0
-offset_bottom = 305.0
+offset_left = 87.0
+offset_top = 41.0
+offset_right = 332.0
+offset_bottom = 132.0
 theme = ExtResource("3_mlbie")
 theme_override_colors/font_color = Color(0.12941177, 0.5372549, 0.49411765, 1)
 theme_override_fonts/font = ExtResource("4_s3sxq")
@@ -56,19 +56,19 @@ theme_override_font_sizes/font_size = 72
 text = "name"
 
 [node name="will die in" type="Label" parent="CanvasGroup/Countdown" unique_id=1983917960]
-offset_left = 257.0
-offset_top = 311.0
-offset_right = 359.0
-offset_bottom = 342.0
+offset_left = 92.0
+offset_top = 138.0
+offset_right = 194.0
+offset_bottom = 169.0
 theme = ExtResource("3_mlbie")
 theme_override_colors/font_color = Color(0.12941177, 0.5372549, 0.49411765, 1)
 text = "will die in"
 
 [node name="Countdown" type="Label" parent="CanvasGroup/Countdown" unique_id=1837772551]
-offset_left = 362.0
-offset_top = 288.0
-offset_right = 466.0
-offset_bottom = 349.0
+offset_left = 197.0
+offset_top = 115.0
+offset_right = 301.0
+offset_bottom = 176.0
 theme_override_colors/font_color = Color(0.12941177, 0.5372549, 0.49411765, 1)
 theme_override_fonts/font = ExtResource("4_s3sxq")
 theme_override_font_sizes/font_size = 48
@@ -77,10 +77,10 @@ text = "3..."
 [node name="FlavorText" type="CanvasLayer" parent="CanvasGroup" unique_id=1074165797]
 
 [node name="RichTextLabel" type="RichTextLabel" parent="CanvasGroup/FlavorText" unique_id=1187023858]
-offset_left = 653.0
-offset_top = 312.0
-offset_right = 960.0
-offset_bottom = 566.0
+offset_left = 746.0
+offset_top = 361.0
+offset_right = 953.0
+offset_bottom = 615.0
 theme = ExtResource("3_mlbie")
 theme_override_colors/default_color = Color(0.12941177, 0.5372549, 0.49411765, 1)
 text = "Seven eons ago, the first shape was created by the Supreme Shape Sorcerer."
@@ -100,6 +100,7 @@ drawing_size_height = 300
 drawing_size_width = 300
 drawing_origin_x = 700
 drawing_origin_y = 400
+drawing_color = Color(0.17254902, 0.25882354, 0.24705882, 1)
 
 [node name="LevelDoor" parent="." unique_id=1244421062 instance=ExtResource("6_05pb0")]
 position = Vector2(95, 268)

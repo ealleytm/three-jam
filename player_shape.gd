@@ -6,17 +6,15 @@ extends RigidBody2D
 @export var dead_color : Color
 @export var TTK : float = 3.0
 
-var restartTime: float = 1.0
 var ShapeShower: Polygon2D
 var ShapeGrower: CollisionPolygon2D
 var timer_text: CanvasLayer
 var bell_sound: AudioStreamPlayer2D
 var is_on_floor: bool = false
-var timer: Timer
 var dying = false
+var is_poly_oob = false
 
 signal restart
-signal bugged
 
 func _ready():
 	ShapeGrower = get_node("ShapeGrower")
@@ -28,9 +26,14 @@ func _ready():
 	freeze = true
 	dying = false
 	
+func set_poly_oob(b : bool):
+	print(b)
+	is_poly_oob = b
+	
 func start_new_shape(new_shape, new_name):
+	dying = false
 	visible = true
-	freeze = false
+	freeze = true
 	ShapeShower.color = color
 	shape.clear()
 	var centroid = calculate_centroid(new_shape)
@@ -43,12 +46,13 @@ func start_new_shape(new_shape, new_name):
 	ShapeGrower.polygon = shape
 	ShapeShower.polygon = shape
 	timer_text.start(new_name, TTK)
+	freeze = false
 	await get_tree().create_timer(TTK).timeout
 	ShapeShower.color = dead_color
 	dying = true
 	bell_sound.play()
 	await bell_sound.finished
-	emit_signal("restart")
+	restart.emit()
 
 @export var SPEED = 400.0
 @export var JUMP_VELOCITY = -700.0
@@ -64,9 +68,10 @@ func die():
 	poly.z_index = 999
 	var poly_col = CollisionPolygon2D.new()
 	poly_col.polygon = shape
-	body.add_child(poly)
-	body.add_child(poly_col)
-	get_tree().get_current_scene().add_child.call_deferred(body)
+	if !is_poly_oob:
+		body.add_child(poly)
+		body.add_child(poly_col)
+		get_tree().get_current_scene().add_child.call_deferred(body)
 	dying = false
 
 func _integrate_forces(state: PhysicsDirectBodyState2D):
@@ -99,6 +104,8 @@ func calculate_area(mesh_vertices: PackedVector2Array) -> float:
 		var p = (q - 1 + num_vertices) % num_vertices
 		result += mesh_vertices[q].cross(mesh_vertices[p])
 	
+	mass = abs(result)
+	print(mass)
 	return result * 0.5
 
 func calculate_centroid(mesh_vertices: PackedVector2Array) -> Vector2:

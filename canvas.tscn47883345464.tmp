@@ -1,0 +1,171 @@
+[gd_scene format=3 uid="uid://cw3dcok0am1p"]
+
+[ext_resource type="Script" uid="uid://4ecdvqh35am" path="res://canvas.gd" id="1_pfdkn"]
+[ext_resource type="FontFile" uid="uid://20vkfdti1ks8" path="res://KumbhSans-VariableFont_YOPQ,wght.ttf" id="3_15w7l"]
+[ext_resource type="Theme" uid="uid://dqtwmr0b2w1cx" path="res://new_theme.tres" id="4_k4n84"]
+[ext_resource type="Script" uid="uid://gdsdtd32sye5" path="res://addons/RoundedPolygon2D/RoundedPolygon2D.gd" id="4_rjejc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_al877"]
+
+[sub_resource type="Curve" id="Curve_m0rpm"]
+_data = [Vector2(0, 0.23595512), 0.0, 0.0, 0, 0, Vector2(1, 0.82022476), -1.8476903, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_k4n84"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_15w7l"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k4n84"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.93333334, 0.9254902, 0.8784314, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gxmxl"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.93333334, 0.9254902, 0.8784314, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6fpbd"]
+
+[node name="Canvas" type="CanvasLayer" unique_id=1543081553]
+script = ExtResource("1_pfdkn")
+drawing_size_width = 400
+drawing_origin_x = 155
+drawing_origin_y = 475
+bg_color = Color(0, 0, 0.8980392, 1)
+canvas_color = Color(0.9972978, 0.4083778, 0.64307654, 1)
+ink_color = Color(0, 1, 0, 1)
+
+[node name="Frame" type="ColorRect" parent="." unique_id=884415005]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.019607844, 0.003921569, 1)
+
+[node name="DrawableArea" type="ColorRect" parent="." unique_id=1805431838]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 155.0
+offset_top = 475.0
+offset_right = -445.0
+offset_bottom = -425.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.93333334, 0.9254902, 0.8784314, 1)
+
+[node name="Area2D" type="Area2D" parent="DrawableArea" unique_id=705561789]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DrawableArea/Area2D" unique_id=2102118559]
+shape = SubResource("RectangleShape2D_al877")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=887502733]
+points = PackedVector2Array(-500, 0, -500, 0)
+width = 8.0
+width_curve = SubResource("Curve_m0rpm")
+default_color = Color(0, 0.019607844, 0.003921569, 1)
+joint_mode = 1
+end_cap_mode = 2
+antialiased = true
+
+[node name="Confirm" type="Button" parent="." unique_id=1196226099]
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="LineEdit" type="LineEdit" parent="." unique_id=442196905]
+offset_left = 379.0
+offset_top = 409.0
+offset_right = 634.0
+offset_bottom = 470.0
+theme_override_fonts/font = ExtResource("3_15w7l")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxEmpty_k4n84")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_15w7l")
+text = "..."
+expand_to_text_length = true
+flat = true
+select_all_on_focus = true
+caret_blink = true
+
+[node name="Line2D" type="Line2D" parent="LineEdit" unique_id=440178267]
+position = Vector2(0, 45)
+points = PackedVector2Array(0, 0, 150, 0)
+width = 1.0
+default_color = Color(0.93333334, 0.9254902, 0.8784314, 1)
+
+[node name="Label" type="Label" parent="LineEdit" unique_id=1671527630]
+layout_mode = 0
+offset_left = -228.0
+offset_top = 15.0
+offset_right = -6.0
+offset_bottom = 46.0
+theme_override_colors/font_color = Color(0.93333334, 0.9254902, 0.8784314, 1)
+theme_override_fonts/font = ExtResource("3_15w7l")
+theme_override_font_sizes/font_size = 24
+text = "This shape is named"
+
+[node name="Button" type="Button" parent="LineEdit" unique_id=140687654]
+layout_mode = 0
+offset_left = -33.0
+offset_top = 185.0
+offset_right = 173.0
+offset_bottom = 227.0
+mouse_default_cursor_shape = 2
+theme = ExtResource("4_k4n84")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_k4n84")
+theme_override_styles/hover = SubResource("StyleBoxFlat_gxmxl")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_6fpbd")
+theme_override_styles/focus = SubResource("StyleBoxFlat_gxmxl")
+text = "happy birthday!"
+
+[node name="Reset" type="Button" parent="LineEdit" unique_id=538740503]
+layout_mode = 0
+offset_left = 410.0
+offset_top = -349.0
+offset_right = 548.0
+offset_bottom = -307.0
+mouse_default_cursor_shape = 2
+theme = ExtResource("4_k4n84")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_k4n84")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gxmxl")
+theme_override_styles/hover = SubResource("StyleBoxFlat_gxmxl")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_6fpbd")
+theme_override_styles/focus = SubResource("StyleBoxFlat_gxmxl")
+text = "reset level"
+
+[node name="Cursor" type="Polygon2D" parent="." unique_id=1629165107]
+color = Color(0.17254902, 0.25882354, 0.24705882, 1)
+offset = Vector2(100, 100)
+polygon = PackedVector2Array(-5, -5, 5, -5, 5, 5, -5, 5)
+polygons = [null]
+script = ExtResource("4_rjejc")
+corner_radius = 5
+
+[connection signal="mouse_entered" from="DrawableArea" to="." method="_on_drawable_area_mouse_entered"]
+[connection signal="mouse_exited" from="DrawableArea" to="." method="_on_drawable_area_mouse_exited"]
+[connection signal="body_entered" from="DrawableArea/Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="DrawableArea/Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="text_changed" from="LineEdit" to="." method="_on_line_edit_text_changed"]
+[connection signal="text_submitted" from="LineEdit" to="." method="_on_line_edit_text_submitted"]
+[connection signal="pressed" from="LineEdit/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="LineEdit/Reset" to="." method="_on_reset_pressed"]
