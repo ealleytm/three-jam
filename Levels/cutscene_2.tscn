@@ -26,7 +26,7 @@ offset_right = 308.0
 offset_bottom = 228.0
 theme = ExtResource("3_nupc6")
 theme_override_colors/font_color = Color(0, 0.019607844, 0.003921569, 1)
-text = "Level 2"
+text = "Level 1"
 
 [node name="Label2" type="Label" parent="CanvasLayer" unique_id=161844559]
 offset_left = 80.0

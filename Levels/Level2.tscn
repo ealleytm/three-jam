@@ -7,7 +7,7 @@
 [ext_resource type="FontFile" uid="uid://bfx7qk4qwioqx" path="res://Plaster-Regular.ttf" id="4_m3ha0"]
 [ext_resource type="PackedScene" uid="uid://cw3dcok0am1p" path="res://canvas.tscn" id="5_vd23k"]
 [ext_resource type="PackedScene" uid="uid://dn1nt8nesudak" path="res://level_door.tscn" id="6_jglcl"]
-[ext_resource type="PackedScene" uid="uid://3vptkvc5yfnv" path="res://Levels/cutscene_3.tscn" id="7_w0h0a"]
+[ext_resource type="PackedScene" uid="uid://bqws7hgd66mca" path="res://Levels/cutscene_1.tscn" id="8_m3ha0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jglcl"]
 size = Vector2(251.7508, 195)
@@ -83,27 +83,24 @@ text = "3..."
 
 [node name="FlavorText" type="CanvasLayer" parent="CanvasGroup" unique_id=1074165797]
 
-[node name="RichTextLabel" type="RichTextLabel" parent="CanvasGroup/FlavorText" unique_id=1187023858]
-offset_left = 302.0
-offset_top = 666.0
-offset_right = 1245.0
-offset_bottom = 802.0
+[node name="RichTextLabel3" type="RichTextLabel" parent="CanvasGroup/FlavorText" unique_id=1224345836]
+offset_left = 287.0
+offset_top = 679.0
+offset_right = 592.1776
+offset_bottom = 840.0
 rotation = -0.6091199
 theme = ExtResource("3_w0h0a")
 theme_override_colors/default_color = Color(0, 0.019607844, 0.003921569, 1)
-text = "Life was primitive for millennia, 
-living in caves 
-and wallowing in 3-dimensional misery,"
+text = "Seven eons ago, the first shape was created by the Supreme Shape Sorcerer."
 
-[node name="RichTextLabel2" type="RichTextLabel" parent="CanvasGroup/FlavorText" unique_id=246844770]
-offset_left = 633.0
-offset_top = 864.0
-offset_right = 977.0
-offset_bottom = 1118.0
+[node name="RichTextLabel4" type="RichTextLabel" parent="CanvasGroup/FlavorText" unique_id=1516863192]
+offset_left = 618.0
+offset_top = 722.0
+offset_right = 718.0
+offset_bottom = 976.0
 theme = ExtResource("3_w0h0a")
 theme_override_colors/default_color = Color(0.5137255, 0.12941177, 0.38039216, 1)
-text = "until humankind first discovered the secrets of Shape Sorcery.
-"
+text = "From that shape, the universe was born."
 
 [node name="Canvas" parent="CanvasGroup" unique_id=1543081553 instance=ExtResource("5_vd23k")]
 visible = false
@@ -119,7 +116,7 @@ offset_bottom = -146.0
 rotation = -0.6091199
 scale = Vector2(0.65339226, 1.9384922)
 
-[node name="LineEdit" parent="CanvasGroup/Canvas" index="4" unique_id=442196905]
+[node name="LineEdit" parent="CanvasGroup/Canvas" index="3" unique_id=442196905]
 offset_left = 241.0
 offset_top = 517.0
 offset_right = 496.0
@@ -152,7 +149,7 @@ color = Color(1, 1, 1, 0.29411766)
 position = Vector2(908, 605)
 color_border = Color(0.2784314, 0, 0.3882353, 1)
 color = Color(0, 0.019607844, 0.003921569, 1)
-level_to_load = ExtResource("7_w0h0a")
+level_to_load = ExtResource("8_m3ha0")
 
 [node name="OoberGoober" type="Area2D" parent="." unique_id=1867560231]
 

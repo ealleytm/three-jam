@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cwdrx1ubmq7y0"]
+
+[ext_resource type="AudioStream" uid="uid://dmmuy2hgpxj7q" path="res://A Conversation with Saul (Rough Demo.mp3" id="1_me862"]
+
+[node name="AutoloadMusic" type="Node2D" unique_id=1147651750]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2010242422]
+stream = ExtResource("1_me862")
+autoplay = true

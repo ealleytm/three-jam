@@ -100,7 +100,6 @@ text = "You are the world’s worst Shape Sorcerer, and you have places to be.
 "
 
 [node name="Canvas" parent="CanvasGroup" unique_id=1543081553 instance=ExtResource("5_l7ouy")]
-visible = false
 drawing_rotation = 56.0
 bg_color = Color(0.12941177, 0.5372549, 0.49411765, 1)
 canvas_color = Color(0, 0.019607844, 0.003921569, 1)
@@ -108,23 +107,23 @@ ink_color = Color(0.17254902, 0.25882354, 0.24705882, 1)
 
 [node name="DrawableArea" parent="CanvasGroup/Canvas" index="1" unique_id=1805431838]
 offset_left = 622.7107
-offset_top = 198.0
+offset_top = 60.0
 offset_right = 22.710693
-offset_bottom = -702.0
+offset_bottom = -840.0
 rotation = 0.7853982
 
 [node name="LineEdit" parent="CanvasGroup/Canvas" index="3" unique_id=442196905]
 offset_left = 821.71063
-offset_top = 309.00003
+offset_top = 171.00003
 offset_right = 1076.7107
-offset_bottom = 370.0
+offset_bottom = 232.0
 rotation = 0.7853982
 
 [node name="Reset" parent="CanvasGroup/Canvas/LineEdit" index="3" unique_id=538740503]
-offset_left = -198.4924
-offset_top = -138.09045
-offset_right = -60.49237
-offset_bottom = -96.090454
+offset_left = -131.31729
+offset_top = -70.915344
+offset_right = 6.6827393
+offset_bottom = -28.915344
 rotation = -0.7853982
 
 [node name="LevelDoor" parent="." unique_id=1244421062 instance=ExtResource("6_ageof")]
@@ -137,7 +136,7 @@ level_to_load = ExtResource("7_ageof")
 [node name="OoberGoober" type="Area2D" parent="." unique_id=435504977]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="OoberGoober" unique_id=656638886]
-position = Vector2(729.2439, 372.20914)
+position = Vector2(729.2439, 239.00003)
 rotation = -0.7853982
 scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("RectangleShape2D_emr7g")

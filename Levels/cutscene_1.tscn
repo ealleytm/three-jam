@@ -26,7 +26,7 @@ offset_right = 915.0
 offset_bottom = 581.0
 theme = ExtResource("2_h7odg")
 theme_override_colors/font_color = Color(0, 0.019607844, 0.003921569, 1)
-text = "Level 1"
+text = "Level 2"
 horizontal_alignment = 2
 
 [node name="Label3" type="Label" parent="CanvasLayer" unique_id=1017727408]
@@ -43,11 +43,11 @@ horizontal_alignment = 2
 
 [node name="Label2" type="Label" parent="CanvasLayer" unique_id=161844559]
 offset_left = 472.0
-offset_top = 646.0
+offset_top = 645.0
 offset_right = 920.0
-offset_bottom = 707.0
+offset_bottom = 706.0
 theme_override_colors/font_color = Color(0, 0.019607844, 0.003921569, 1)
 theme_override_fonts/font = ExtResource("3_smej3")
 theme_override_font_sizes/font_size = 48
-text = "Facade"
+text = "Entry"
 horizontal_alignment = 2

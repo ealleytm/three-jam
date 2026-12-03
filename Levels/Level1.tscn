@@ -7,7 +7,7 @@
 [ext_resource type="FontFile" uid="uid://bfx7qk4qwioqx" path="res://Plaster-Regular.ttf" id="4_s3sxq"]
 [ext_resource type="PackedScene" uid="uid://cw3dcok0am1p" path="res://canvas.tscn" id="5_5py54"]
 [ext_resource type="PackedScene" uid="uid://dn1nt8nesudak" path="res://level_door.tscn" id="6_05pb0"]
-[ext_resource type="PackedScene" uid="uid://dd1cvko10bwue" path="res://Levels/cutscene_2.tscn" id="8_xcayt"]
+[ext_resource type="PackedScene" uid="uid://3vptkvc5yfnv" path="res://Levels/cutscene_3.tscn" id="8_xcayt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_al877"]
 size = Vector2(241, 291)
@@ -83,23 +83,26 @@ text = "3..."
 
 [node name="FlavorText" type="CanvasLayer" parent="CanvasGroup" unique_id=1074165797]
 
-[node name="RichTextLabel" type="RichTextLabel" parent="CanvasGroup/FlavorText" unique_id=1187023858]
-offset_left = 760.0
-offset_top = 237.0
-offset_right = 984.0
-offset_bottom = 398.0
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasGroup/FlavorText" unique_id=892973036]
+offset_left = 311.0
+offset_top = 374.0
+offset_right = 1254.0
+offset_bottom = 510.0
 theme = ExtResource("3_mlbie")
 theme_override_colors/default_color = Color(0, 0.019607844, 0.003921569, 1)
-text = "Seven eons ago, the first shape was created by the Supreme Shape Sorcerer."
+text = "Life was primitive for millennia, 
+living in caves 
+and wallowing in 3-dimensional misery,"
 
-[node name="RichTextLabel2" type="RichTextLabel" parent="CanvasGroup/FlavorText" unique_id=246844770]
-offset_left = 770.0
-offset_top = 700.0
-offset_right = 983.0
-offset_bottom = 954.0
+[node name="RichTextLabel2" type="RichTextLabel" parent="CanvasGroup/FlavorText" unique_id=1477749631]
+offset_left = 779.0
+offset_top = 708.0
+offset_right = 995.0
+offset_bottom = 962.0
 theme = ExtResource("3_mlbie")
 theme_override_colors/default_color = Color(0.93333334, 0.9254902, 0.8784314, 1)
-text = "From that shape, the universe was born."
+text = "until humankind first discovered the secrets of Shape Sorcery.
+"
 
 [node name="Canvas" parent="CanvasGroup" unique_id=1543081553 instance=ExtResource("5_5py54")]
 visible = false
