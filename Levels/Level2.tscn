@@ -32,12 +32,9 @@ polygon = PackedVector2Array(400, 425, 463, 650, 600, 650, 600, 400, 738.773, 40
 [node name="Player_Shape" parent="." unique_id=1143244892 instance=ExtResource("1_v115i")]
 unique_name_in_owner = true
 angular_damp_mode = 1
-max_floor_angle = 0.5
 color = Color(0.22352941, 0.6627451, 0.85882354, 1)
 dead_color = Color(0.12941177, 0.5372549, 0.49411765, 1)
 TTK = 5.0
-SPEED = 400.0
-JUMP_VELOCITY = -700.0
 
 [node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=1440954789]
 

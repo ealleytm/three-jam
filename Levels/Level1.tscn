@@ -5,6 +5,8 @@
 [ext_resource type="Theme" uid="uid://dqtwmr0b2w1cx" path="res://new_theme.tres" id="3_mlbie"]
 [ext_resource type="FontFile" uid="uid://bfx7qk4qwioqx" path="res://Plaster-Regular.ttf" id="4_s3sxq"]
 [ext_resource type="PackedScene" uid="uid://cw3dcok0am1p" path="res://canvas.tscn" id="5_5py54"]
+[ext_resource type="PackedScene" uid="uid://dn1nt8nesudak" path="res://level_door.tscn" id="6_05pb0"]
+[ext_resource type="PackedScene" uid="uid://bgu0i381pi8vg" path="res://Levels/Level2.tscn" id="7_dl8mf"]
 
 [node name="Node2D" type="Node2D" unique_id=381469434]
 
@@ -29,15 +31,12 @@ polygon = PackedVector2Array(280, 335, 225, 400, 175, 435, 175, 550, 750, 550, 7
 color = Color(0.12941177, 0.5372549, 0.49411765, 1)
 polygon = PackedVector2Array(280, 335, 225, 400, 175, 435, 175, 550, 750, 550, 750, 400, 1000, 400, 1000, 700, 0, 700, 0, 65, 300, 65, 300, 250)
 
-[node name="Player_Shape" parent="." unique_id=1143244892 instance=ExtResource("1_dn5ey")]
+[node name="Player_Shape" parent="." unique_id=1143244892 groups=["Player"] instance=ExtResource("1_dn5ey")]
 unique_name_in_owner = true
 angular_damp_mode = 1
-max_floor_angle = 0.5
 color = Color(0.22352941, 0.6627451, 0.85882354, 1)
 dead_color = Color(0.12941177, 0.5372549, 0.49411765, 1)
 TTK = 5.0
-SPEED = 400.0
-JUMP_VELOCITY = -700.0
 
 [node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=1440954789]
 
@@ -84,37 +83,16 @@ offset_right = 960.0
 offset_bottom = 566.0
 theme = ExtResource("3_mlbie")
 theme_override_colors/default_color = Color(0.12941177, 0.5372549, 0.49411765, 1)
-text = "This is a level. This is also a place for some clever text discussing the level... if you want to do that."
+text = "Seven eons ago, the first shape was created by the Supreme Shape Sorcerer."
 
 [node name="RichTextLabel2" type="RichTextLabel" parent="CanvasGroup/FlavorText" unique_id=246844770]
-offset_left = 805.0
-offset_top = 766.0
-offset_right = 1149.0
-offset_bottom = 1020.0
+offset_left = 772.0
+offset_top = 721.0
+offset_right = 985.0
+offset_bottom = 975.0
 theme = ExtResource("3_mlbie")
 theme_override_colors/default_color = Color(0.17254902, 0.25882354, 0.24705882, 1)
-text = "Could even put it on the ground. Idc lol
-"
-
-[node name="RichTextLabel3" type="RichTextLabel" parent="CanvasGroup/FlavorText" unique_id=720217098]
-offset_left = 93.0
-offset_top = 289.0
-offset_right = 162.0
-offset_bottom = 325.0
-theme = ExtResource("3_mlbie")
-theme_override_colors/default_color = Color(0.12941177, 0.5372549, 0.49411765, 1)
-text = "End
-"
-
-[node name="RichTextLabel4" type="RichTextLabel" parent="CanvasGroup/FlavorText" unique_id=1685338313]
-offset_left = 868.0
-offset_top = 624.0
-offset_right = 933.0
-offset_bottom = 660.0
-theme = ExtResource("3_mlbie")
-theme_override_colors/default_color = Color(0.12941177, 0.5372549, 0.49411765, 1)
-text = "Start
-"
+text = "From that shape, the universe was born."
 
 [node name="Canvas" parent="CanvasGroup" unique_id=1543081553 instance=ExtResource("5_5py54")]
 visible = false
@@ -123,11 +101,10 @@ drawing_size_width = 200
 drawing_origin_x = 800
 drawing_origin_y = 500
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=511451576]
-offset_left = 775.0
-offset_top = 503.0
-offset_right = 975.0
-offset_bottom = 703.0
-color = Color(1, 1, 1, 0.20784314)
+[node name="LevelDoor" parent="." unique_id=1244421062 instance=ExtResource("6_05pb0")]
+position = Vector2(94, 268)
+color_border = Color(0.22352941, 0.6627451, 0.85882354, 1)
+color = Color(0.17254902, 0.25882354, 0.24705882, 1)
+level_to_load = ExtResource("7_dl8mf")
 
 [connection signal="restart" from="Player_Shape" to="CanvasGroup/Canvas" method="_on_player_shape_restart"]

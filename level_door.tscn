@@ -1,3 +1,45 @@
 [gd_scene format=3 uid="uid://dn1nt8nesudak"]
 
+[ext_resource type="Script" uid="uid://gdsdtd32sye5" path="res://addons/RoundedPolygon2D/RoundedPolygon2D.gd" id="1_fbrah"]
+[ext_resource type="Script" uid="uid://nahvplrobuxo" path="res://level_door.gd" id="1_s1kbv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s1kbv"]
+size = Vector2(50, 100)
+
 [node name="LevelDoor" type="Node2D" unique_id=1244421062]
+script = ExtResource("1_s1kbv")
+
+[node name="DoorTopBorder" type="Polygon2D" parent="." unique_id=1945807536]
+polygon = PackedVector2Array(0, 0, 50, 0, 50, 100, 0, 100)
+polygons = [null]
+script = ExtResource("1_fbrah")
+corner_radius = 25
+uniform_corners = false
+
+[node name="DoorBottomBorder" type="Polygon2D" parent="." unique_id=2143824996]
+polygon = PackedVector2Array(0, 50, 50, 50, 50, 100, 0, 100)
+script = ExtResource("1_fbrah")
+uniform_corners = false
+
+[node name="DoorTop" type="Polygon2D" parent="." unique_id=493879820]
+position = Vector2(5, 5)
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(0, 0, 40, 0, 40, 90, 0, 90)
+polygons = [null]
+script = ExtResource("1_fbrah")
+corner_radius = 20
+uniform_corners = false
+
+[node name="DoorBottom" type="Polygon2D" parent="." unique_id=1814493259]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(5, 50, 45, 50, 45, 95, 5, 95)
+script = ExtResource("1_fbrah")
+uniform_corners = false
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1780086788]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=991460810]
+position = Vector2(25, 50)
+shape = SubResource("RectangleShape2D_s1kbv")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
