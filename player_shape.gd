@@ -92,7 +92,7 @@ func _integrate_forces(state: PhysicsDirectBodyState2D):
 			state.linear_velocity = tangent * direction * SPEED + normal * normal_speed
 		if Input.is_action_just_pressed("jump"):
 			state.apply_central_impulse(Vector2.UP * JUMP_VELOCITY)
-	if is_on_floor && dying || position.y > 1200 && dying:
+	if get_contact_count() > 0 && dying || position.y > 1200 && dying:
 		die()
 	
 func calculate_area(mesh_vertices: PackedVector2Array) -> float:

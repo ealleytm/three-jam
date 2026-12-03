@@ -51,7 +51,7 @@ offset_bottom = 697.0
 texture = ExtResource("1_twi1l")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Ground" unique_id=1024521080]
-polygon = PackedVector2Array(365, 400, 475, 653, 600, 400, 1000, 350, 1000, 700, 0, 700, 0, 425)
+polygon = PackedVector2Array(357, 399, 475, 653, 611, 380, 1000, 350, 1000, 700, 0, 700, 0, 425)
 
 [node name="Player_Shape" parent="." unique_id=1143244892 instance=ExtResource("1_yd8fq")]
 unique_name_in_owner = true
@@ -173,7 +173,7 @@ level_to_load = ExtResource("8_twi1l")
 [node name="OoberGoober" type="Area2D" parent="." unique_id=1296478033]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="OoberGoober" unique_id=940881695]
-position = Vector2(162.99998, 570)
+position = Vector2(169.99998, 556)
 rotation = -1.6764553
 shape = SubResource("RectangleShape2D_twi1l")
 

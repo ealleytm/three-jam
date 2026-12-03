@@ -113,7 +113,7 @@ offset_right = 22.710693
 offset_bottom = -702.0
 rotation = 0.7853982
 
-[node name="LineEdit" parent="CanvasGroup/Canvas" index="4" unique_id=442196905]
+[node name="LineEdit" parent="CanvasGroup/Canvas" index="3" unique_id=442196905]
 offset_left = 821.71063
 offset_top = 309.00003
 offset_right = 1076.7107

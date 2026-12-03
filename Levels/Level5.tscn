@@ -41,12 +41,12 @@ color = Color(0.12941177, 0.5372549, 0.49411765, 1)
 polygon = PackedVector2Array(500, 400, 700, 650, 950, 650, 957.173, -300, 1000, -300, 1000, 700, 0, 700, 0, -300, 50, -300, 50, 225, 250, 235, 250, 285, 50, 275, 50, 650, 300, 650)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Ground" unique_id=1024521080]
-polygon = PackedVector2Array(500, 400, 730, 697, 950, 696, 957.173, -300, 1000, -300, 1000, 700, 0, 700, 0, -300, 50, -300, 50, 241, 242, 239, 242, 288, 50, 291, 50, 698, 263, 699)
+polygon = PackedVector2Array(501, 416, 730, 697, 950, 696, 957.173, -300, 1000, -300, 1000, 700, 0, 700, 0, -300, 50, -300, 50, 241, 220, 239, 236, 246, 242.00002, 262.5629, 237, 280, 221, 288, 50, 291, 50, 698, 263, 699)
 
 [node name="Player_Shape" parent="." unique_id=1143244892 instance=ExtResource("1_pjvod")]
 unique_name_in_owner = true
 angular_damp_mode = 1
-color = Color(0, 0.019607844, 0.003921569, 1)
+color = Color(0.12941177, 0.5372549, 0.49411765, 1)
 dead_color = Color(0.9098039, 0.5294118, 0.11764706, 1)
 TTK = 5.0
 
@@ -104,8 +104,8 @@ Over time, the Shape Sorcerer’s powers expanded to control both shape and time
 visible = false
 drawing_rotation = 56.0
 bg_color = Color(0.9098039, 0.5294118, 0.11764706, 1)
-canvas_color = Color(0.5803922, 0.40784314, 0.27450982, 1)
-ink_color = Color(0, 0.019607844, 0.003921569, 1)
+canvas_color = Color(0.17254902, 0.25882354, 0.24705882, 1)
+ink_color = Color(0.12941177, 0.5372549, 0.49411765, 1)
 
 [node name="DrawableArea" parent="CanvasGroup/Canvas" index="1" unique_id=1805431838]
 offset_left = 697.0
@@ -113,7 +113,7 @@ offset_top = 646.0
 offset_right = -54.0
 offset_bottom = -101.0
 
-[node name="LineEdit" parent="CanvasGroup/Canvas" index="4" unique_id=442196905]
+[node name="LineEdit" parent="CanvasGroup/Canvas" index="3" unique_id=442196905]
 offset_left = 280.0
 offset_top = 854.0
 offset_right = 535.0
@@ -141,7 +141,7 @@ color = Color(1, 1, 1, 0.29411766)
 
 [node name="LevelDoor" parent="." unique_id=1244421062 instance=ExtResource("6_f6i8f")]
 position = Vector2(117, 444)
-color_border = Color(0, 0.019607844, 0.003921569, 1)
+color_border = Color(0.12941177, 0.5372549, 0.49411765, 1)
 color = Color(0.9098039, 0.5294118, 0.11764706, 1)
 level_to_load = ExtResource("7_f6i8f")
 

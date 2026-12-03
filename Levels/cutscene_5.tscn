@@ -17,7 +17,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.5803922, 0.40784314, 0.27450982, 1)
+color = Color(0.17254902, 0.25882354, 0.24705882, 1)
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=1979313222]
 offset_left = 842.0

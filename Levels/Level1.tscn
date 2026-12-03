@@ -85,12 +85,11 @@ text = "3..."
 
 [node name="RichTextLabel" type="RichTextLabel" parent="CanvasGroup/FlavorText" unique_id=1187023858]
 offset_left = 760.0
-offset_top = 332.0
-offset_right = 985.0
+offset_top = 237.0
+offset_right = 984.0
 offset_bottom = 398.0
 theme = ExtResource("3_mlbie")
 theme_override_colors/default_color = Color(0, 0.019607844, 0.003921569, 1)
-theme_override_font_sizes/normal_font_size = 16
 text = "Seven eons ago, the first shape was created by the Supreme Shape Sorcerer."
 
 [node name="RichTextLabel2" type="RichTextLabel" parent="CanvasGroup/FlavorText" unique_id=246844770]
@@ -114,7 +113,7 @@ offset_right = -9.0
 offset_bottom = -381.0
 scale = Vector2(1.041506, 1.1805506)
 
-[node name="LineEdit" parent="CanvasGroup/Canvas" index="4" unique_id=442196905]
+[node name="LineEdit" parent="CanvasGroup/Canvas" index="3" unique_id=442196905]
 offset_left = 303.0
 offset_top = 295.0
 offset_right = 558.0
