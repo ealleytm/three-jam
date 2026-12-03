@@ -1,3 +1,93 @@
 [gd_scene format=3 uid="uid://xrh0vqhr5y7u"]
 
+[ext_resource type="Theme" uid="uid://dqtwmr0b2w1cx" path="res://new_theme.tres" id="1_u14af"]
+[ext_resource type="Script" uid="uid://8rq2orcs6dy8" path="res://Levels/start_menu.gd" id="1_wxqrh"]
+[ext_resource type="PackedScene" uid="uid://b41my1gmpy2q4" path="res://Levels/Level1.tscn" id="2_4lsx2"]
+[ext_resource type="FontFile" uid="uid://bfx7qk4qwioqx" path="res://Plaster-Regular.ttf" id="2_wxqrh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u14af"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wxqrh"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4lsx2"]
+
 [node name="StartMenu" type="Node2D" unique_id=859764128]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2047292708]
+script = ExtResource("1_wxqrh")
+level_to_load = ExtResource("2_4lsx2")
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1713607578]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.93333334, 0.9254902, 0.8784314, 1)
+
+[node name="Label" type="Label" parent="CanvasLayer/ColorRect" unique_id=815121348]
+layout_mode = 0
+offset_left = 85.0
+offset_top = 84.0
+offset_right = 167.0
+offset_bottom = 115.0
+theme = ExtResource("1_u14af")
+theme_override_colors/font_color = Color(0, 0.019607844, 0.003921569, 1)
+text = "Welcome to"
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="CanvasLayer/ColorRect" unique_id=1224696123]
+layout_mode = 0
+offset_left = 82.0
+offset_top = 187.0
+offset_right = 530.0
+offset_bottom = 248.0
+theme_override_colors/font_color = Color(0, 0.019607844, 0.003921569, 1)
+theme_override_fonts/font = ExtResource("2_wxqrh")
+theme_override_font_sizes/font_size = 48
+text = "The Game"
+
+[node name="Button" type="Button" parent="CanvasLayer/ColorRect" unique_id=298839331]
+layout_mode = 0
+offset_left = 712.0
+offset_top = 887.0
+offset_right = 918.0
+offset_bottom = 929.0
+mouse_default_cursor_shape = 2
+theme = ExtResource("1_u14af")
+theme_override_colors/font_color = Color(0, 0.019607844, 0.003921569, 1)
+theme_override_colors/font_focus_color = Color(0, 0.019607844, 0.003921569, 1)
+theme_override_colors/font_pressed_color = Color(0, 0.019607844, 0.003921569, 1)
+theme_override_colors/font_hover_color = Color(0, 0.019607844, 0.003921569, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0.019607844, 0.003921569, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_u14af")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_wxqrh")
+theme_override_styles/hover = SubResource("StyleBoxFlat_wxqrh")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_4lsx2")
+theme_override_styles/focus = SubResource("StyleBoxFlat_wxqrh")
+text = "Click to play"
+
+[connection signal="pressed" from="CanvasLayer/ColorRect/Button" to="CanvasLayer" method="_on_button_pressed"]

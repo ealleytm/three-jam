@@ -16,6 +16,7 @@ var timer: Timer
 var dying = false
 
 signal restart
+signal bugged
 
 func _ready():
 	ShapeGrower = get_node("ShapeGrower")
@@ -89,7 +90,6 @@ func _integrate_forces(state: PhysicsDirectBodyState2D):
 			state.linear_velocity.y += JUMP_VELOCITY
 	if is_on_floor && dying:
 		die()
-
 	
 func calculate_area(mesh_vertices: PackedVector2Array) -> float:
 	var result := 0.0

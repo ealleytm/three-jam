@@ -6,4 +6,4 @@
 default_font = ExtResource("1_amlv4")
 default_font_size = 24
 /fonts/Font = ExtResource("1_amlv4")
-Button/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+Button/colors/font_color = Color(0.93333334, 0.9254902, 0.8784314, 1)
