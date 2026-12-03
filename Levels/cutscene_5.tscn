@@ -29,14 +29,14 @@ theme_override_colors/font_color = Color(0.9098039, 0.5294118, 0.11764706, 1)
 text = "Level 5"
 
 [node name="Label2" type="Label" parent="CanvasLayer" unique_id=161844559]
-offset_left = 574.0
+offset_left = 605.0
 offset_top = 320.0
-offset_right = 1022.0
+offset_right = 1053.0
 offset_bottom = 381.0
 theme_override_colors/font_color = Color(0.9098039, 0.5294118, 0.11764706, 1)
 theme_override_fonts/font = ExtResource("4_jhib5")
 theme_override_font_sizes/font_size = 48
-text = "living room"
+text = "Mezzanine"
 
 [node name="Label3" type="Label" parent="CanvasLayer" unique_id=1017727408]
 offset_left = 237.0

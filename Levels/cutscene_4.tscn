@@ -29,14 +29,14 @@ theme_override_colors/font_color = Color(0.72156864, 0.047058824, 0.03529412, 1)
 text = "Level 4"
 
 [node name="Label2" type="Label" parent="CanvasLayer" unique_id=161844559]
-offset_left = 608.0
+offset_left = 620.0
 offset_top = 299.0
-offset_right = 1056.0
+offset_right = 1068.0
 offset_bottom = 360.0
 theme_override_colors/font_color = Color(0.72156864, 0.047058824, 0.03529412, 1)
 theme_override_fonts/font = ExtResource("4_ap0dw")
 theme_override_font_sizes/font_size = 48
-text = "staircase"
+text = "Stairwell"
 
 [node name="Label3" type="Label" parent="CanvasLayer" unique_id=1017727408]
 offset_left = 95.0
