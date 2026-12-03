@@ -118,6 +118,7 @@ drawing_size_height = 200
 drawing_size_width = 250
 drawing_origin_x = 218
 drawing_origin_y = 609
+drawing_rotation = 56.0
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=511451576]
 offset_left = 217.99998

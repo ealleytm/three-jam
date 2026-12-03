@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://bv1ri0kh7ibwi"]
+
+[ext_resource type="PackedScene" uid="uid://byin1vaukw66e" path="res://player_shape.tscn" id="1_gxfhd"]
+[ext_resource type="Script" uid="uid://x1w24p3holk8" path="res://countdown.gd" id="2_4km2w"]
+[ext_resource type="Theme" uid="uid://dqtwmr0b2w1cx" path="res://new_theme.tres" id="3_58uy7"]
+[ext_resource type="FontFile" uid="uid://bfx7qk4qwioqx" path="res://Plaster-Regular.ttf" id="4_s6fot"]
+[ext_resource type="PackedScene" uid="uid://cw3dcok0am1p" path="res://canvas.tscn" id="5_sdhjx"]
+
+[node name="Node2D" type="Node2D" unique_id=381469434]
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=1520139335]
+position = Vector2(0, 303)
+
+[node name="Boundary" type="CollisionPolygon2D" parent="Ground" unique_id=2050294136]
+polygon = PackedVector2Array(0, 697, 1000, 697, 1000, -303, 1060, -342, 1060, 750, -50, 750, -50, -344, 1060, -342, 1000, -303, 0, -300)
+
+[node name="ColorRect" type="ColorRect" parent="Ground" unique_id=1082093435]
+custom_minimum_size = Vector2(1000, 1000)
+offset_left = -46.0
+offset_top = -322.0
+offset_right = 1057.0
+offset_bottom = 747.0
+color = Color(0.17254902, 0.25882354, 0.24705882, 1)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Ground" unique_id=1024521080]
+polygon = PackedVector2Array(300, 650, 450, 650, 450, 500, 550, 500, 550, 200, 850, 200, 850, -100, 700, -100, 700, 50, 400, 50, 400, -300, 1000, -300, 1000, 700, 0, 700, 0, 200, 300, 200)
+
+[node name="ShapeShower" type="Polygon2D" parent="Ground" unique_id=1323349329]
+color = Color(0.12941177, 0.5372549, 0.49411765, 1)
+polygon = PackedVector2Array(300, 650, 450, 650, 450, 500, 550, 500, 550, 200, 850, 200, 850, -100, 700, -100, 700, 50, 400, 50, 400, -300, 1000, -300, 1000, 700, 0, 700, 0, 200, 300, 200)
+
+[node name="Player_Shape" parent="." unique_id=1143244892 instance=ExtResource("1_gxfhd")]
+unique_name_in_owner = true
+angular_damp_mode = 1
+color = Color(0.22352941, 0.6627451, 0.85882354, 1)
+dead_color = Color(0.12941177, 0.5372549, 0.49411765, 1)
+TTK = 5.0
+
+[node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=1440954789]
+
+[node name="Countdown" type="CanvasLayer" parent="CanvasGroup" unique_id=2025885708]
+unique_name_in_owner = true
+script = ExtResource("2_4km2w")
+
+[node name="Name" type="Label" parent="CanvasGroup/Countdown" unique_id=1811401473]
+offset_left = 252.0
+offset_top = 214.0
+offset_right = 497.0
+offset_bottom = 305.0
+theme = ExtResource("3_58uy7")
+theme_override_colors/font_color = Color(0.12941177, 0.5372549, 0.49411765, 1)
+theme_override_fonts/font = ExtResource("4_s6fot")
+theme_override_font_sizes/font_size = 72
+text = "name"
+
+[node name="will die in" type="Label" parent="CanvasGroup/Countdown" unique_id=1983917960]
+offset_left = 257.0
+offset_top = 311.0
+offset_right = 359.0
+offset_bottom = 342.0
+theme = ExtResource("3_58uy7")
+theme_override_colors/font_color = Color(0.12941177, 0.5372549, 0.49411765, 1)
+text = "will die in"
+
+[node name="Countdown" type="Label" parent="CanvasGroup/Countdown" unique_id=1837772551]
+offset_left = 365.0
+offset_top = 311.0
+offset_right = 467.0
+offset_bottom = 342.0
+theme = ExtResource("3_58uy7")
+theme_override_colors/font_color = Color(0.12941177, 0.5372549, 0.49411765, 1)
+text = "3..."
+
+[node name="FlavorText" type="CanvasLayer" parent="CanvasGroup" unique_id=1074165797]
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasGroup/FlavorText" unique_id=1187023858]
+offset_left = 653.0
+offset_top = 312.0
+offset_right = 960.0
+offset_bottom = 566.0
+theme = ExtResource("3_58uy7")
+theme_override_colors/default_color = Color(0.12941177, 0.5372549, 0.49411765, 1)
+text = "This is a level. This is also a place for some clever text discussing the level... if you want to do that."
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="CanvasGroup/FlavorText" unique_id=246844770]
+offset_left = 805.0
+offset_top = 766.0
+offset_right = 1149.0
+offset_bottom = 1020.0
+theme = ExtResource("3_58uy7")
+theme_override_colors/default_color = Color(0.17254902, 0.25882354, 0.24705882, 1)
+text = "Could even put it on the ground. Idc lol
+"
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="CanvasGroup/FlavorText" unique_id=1186752926]
+offset_left = 93.0
+offset_top = 289.0
+offset_right = 147.0
+offset_bottom = 325.0
+theme = ExtResource("3_58uy7")
+theme_override_colors/default_color = Color(0.12941177, 0.5372549, 0.49411765, 1)
+text = "End
+"
+
+[node name="RichTextLabel4" type="RichTextLabel" parent="CanvasGroup/FlavorText" unique_id=303828043]
+offset_left = 868.0
+offset_top = 624.0
+offset_right = 933.0
+offset_bottom = 660.0
+theme = ExtResource("3_58uy7")
+theme_override_colors/default_color = Color(0.12941177, 0.5372549, 0.49411765, 1)
+text = "Start
+"
+
+[node name="Canvas" parent="CanvasGroup" unique_id=1543081553 instance=ExtResource("5_sdhjx")]
+visible = false
+drawing_size_height = 200
+drawing_size_width = 250
+drawing_origin_x = 218
+drawing_origin_y = 609
+drawing_rotation = 56.0
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=511451576]
+offset_left = 28.0
+offset_top = 202.0
+offset_right = 278.0
+offset_bottom = 502.0
+color = Color(1, 1, 1, 0.29411766)
+
+[connection signal="restart" from="Player_Shape" to="CanvasGroup/Canvas" method="_on_player_shape_restart"]
