@@ -6,6 +6,10 @@
 [ext_resource type="FontFile" uid="uid://bfx7qk4qwioqx" path="res://Plaster-Regular.ttf" id="4_m3ha0"]
 [ext_resource type="PackedScene" uid="uid://cw3dcok0am1p" path="res://canvas.tscn" id="5_vd23k"]
 [ext_resource type="PackedScene" uid="uid://dn1nt8nesudak" path="res://level_door.tscn" id="6_jglcl"]
+[ext_resource type="PackedScene" uid="uid://3vptkvc5yfnv" path="res://Levels/cutscene_3.tscn" id="7_w0h0a"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jglcl"]
+size = Vector2(251.7508, 195)
 
 [node name="Node2D" type="Node2D" unique_id=381469434]
 
@@ -125,6 +129,15 @@ color = Color(1, 1, 1, 0.29411766)
 position = Vector2(908, 602)
 color_border = Color(0.22352941, 0.6627451, 0.85882354, 1)
 color = Color(0.17254902, 0.25882354, 0.24705882, 1)
-level_to_load = null
+level_to_load = ExtResource("7_w0h0a")
+
+[node name="OoberGoober" type="Area2D" parent="." unique_id=1867560231]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OoberGoober" unique_id=1084003045]
+position = Vector2(170.38571, 762.2163)
+rotation = -0.6087387
+shape = SubResource("RectangleShape2D_jglcl")
 
 [connection signal="restart" from="Player_Shape" to="CanvasGroup/Canvas" method="_on_player_shape_restart"]
+[connection signal="body_entered" from="OoberGoober" to="Player_Shape" method="_on_oober_goober_body_entered"]
+[connection signal="body_exited" from="OoberGoober" to="Player_Shape" method="_on_oober_goober_body_exited"]

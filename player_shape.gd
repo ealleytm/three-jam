@@ -55,11 +55,10 @@ func start_new_shape(new_shape, new_name):
 	restart.emit()
 
 @export var SPEED = 400.0
-@export var JUMP_VELOCITY = -700.0
+@export var JUMP_VELOCITY = 7500
 
 func die():
 	set_deferred("freeze", true)
-	visible = false
 	var body = StaticBody2D.new()
 	body.global_transform = global_transform
 	var poly = Polygon2D.new()
@@ -92,8 +91,8 @@ func _integrate_forces(state: PhysicsDirectBodyState2D):
 		if direction != 0.0:
 			state.linear_velocity = tangent * direction * SPEED + normal * normal_speed
 		if Input.is_action_just_pressed("jump"):
-			state.linear_velocity.y += JUMP_VELOCITY
-	if is_on_floor && dying:
+			state.apply_central_impulse(Vector2.UP * JUMP_VELOCITY)
+	if is_on_floor && dying || position.y > 1200 && dying:
 		die()
 	
 func calculate_area(mesh_vertices: PackedVector2Array) -> float:
@@ -104,7 +103,7 @@ func calculate_area(mesh_vertices: PackedVector2Array) -> float:
 		var p = (q - 1 + num_vertices) % num_vertices
 		result += mesh_vertices[q].cross(mesh_vertices[p])
 	
-	mass = abs(result)
+	mass = clamp(int(abs(result / 1000)), 6, 15)
 	print(mass)
 	return result * 0.5
 
@@ -121,3 +120,11 @@ func calculate_centroid(mesh_vertices: PackedVector2Array) -> Vector2:
 
 	centroid /= (6.0 * area)
 	return centroid
+
+func _on_oober_goober_body_entered(body):
+	if body.is_in_group("Player"):
+		is_poly_oob = true
+		
+func _on_oober_goober_body_exited(body):
+	if body.is_in_group("Player"):
+		is_poly_oob = false

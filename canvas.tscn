@@ -5,8 +5,6 @@
 [ext_resource type="Theme" uid="uid://dqtwmr0b2w1cx" path="res://new_theme.tres" id="4_k4n84"]
 [ext_resource type="Script" uid="uid://gdsdtd32sye5" path="res://addons/RoundedPolygon2D/RoundedPolygon2D.gd" id="4_rjejc"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_al877"]
-
 [sub_resource type="Curve" id="Curve_m0rpm"]
 _data = [Vector2(0, 0.23595512), 0.0, 0.0, 0, 0, Vector2(1, 0.82022476), -1.8476903, 0.0, 0, 0]
 point_count = 2
@@ -69,11 +67,6 @@ offset_bottom = -425.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.93333334, 0.9254902, 0.8784314, 1)
-
-[node name="Area2D" type="Area2D" parent="DrawableArea" unique_id=705561789]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DrawableArea/Area2D" unique_id=2102118559]
-shape = SubResource("RectangleShape2D_al877")
 
 [node name="Line2D" type="Line2D" parent="." unique_id=887502733]
 points = PackedVector2Array(-500, 0, -500, 0)
@@ -162,8 +155,6 @@ corner_radius = 5
 
 [connection signal="mouse_entered" from="DrawableArea" to="." method="_on_drawable_area_mouse_entered"]
 [connection signal="mouse_exited" from="DrawableArea" to="." method="_on_drawable_area_mouse_exited"]
-[connection signal="body_entered" from="DrawableArea/Area2D" to="." method="_on_area_2d_body_entered"]
-[connection signal="body_exited" from="DrawableArea/Area2D" to="." method="_on_area_2d_body_exited"]
 [connection signal="text_changed" from="LineEdit" to="." method="_on_line_edit_text_changed"]
 [connection signal="text_submitted" from="LineEdit" to="." method="_on_line_edit_text_submitted"]
 [connection signal="pressed" from="LineEdit/Button" to="." method="_on_button_pressed"]

@@ -34,14 +34,12 @@ func _ready():
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	cursor = get_node("Cursor")
 	drawable_area = get_node("DrawableArea")
-	drawing_overlap_check = get_node("DrawableArea/Area2D/CollisionShape2D")
 	drawable_area.size = Vector2(drawing_size_width, drawing_size_height)
 	drawable_area.position = Vector2(drawing_origin_x, drawing_origin_y)
 	drawable_area.rotation_degrees = drawing_rotation
 	get_node("Frame").color = bg_color
 	cursor.color = ink_color
-	drawing_overlap_check.shape.size = drawable_area.size
-	drawing_overlap_check.transform = drawable_area.get_transform()
+	
 	line = get_node("Line2D")
 	input = get_node("LineEdit")
 	
@@ -83,7 +81,7 @@ func _process(_delta):
 		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 		cursor.visible = true
 		cursor.position = mouse_pos
-		if accepting_input && Input.is_action_pressed("click") && mouse_pos.distance_to(line.get_point_position(line.get_point_count() - 2)) > 10.0:
+		if accepting_input && Input.is_action_pressed("click") && mouse_pos.distance_to(line.get_point_position(line.get_point_count() - 2)) > 25.0:
 			handle_click()
 		if accepting_input && !first_point:
 			line.set_point_position(line.get_point_count() - 1, check_intersections(mouse_pos))
@@ -182,4 +180,4 @@ func _on_area_2d_body_entered(body):
 
 func _on_area_2d_body_exited(body):
 	if body.is_in_group("Player"):
-		player.set_poly_oob(true)
+		player.set_poly_oob(false)

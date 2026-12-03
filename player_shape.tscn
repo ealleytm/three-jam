@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://do6pr1q3jdgc7" path="res://player_shape.gd" id="1_wx1r2"]
 [ext_resource type="AudioStream" uid="uid://c1mqfaory2i8i" path="res://bell.mp3" id="2_h5ixg"]
 
-[node name="Player_Shape" type="RigidBody2D" unique_id=1143244892]
+[node name="Player_Shape" type="RigidBody2D" unique_id=1143244892 groups=["Player"]]
 mass = 5.0
 center_of_mass_mode = 1
 can_sleep = false
@@ -15,7 +15,7 @@ script = ExtResource("1_wx1r2")
 color = Color(0.22352941, 0.6627451, 0.85882354, 1)
 polygon = PackedVector2Array(0, 0, 50, 0, 50, 50, 0, 50)
 
-[node name="ShapeGrower" type="CollisionPolygon2D" parent="." unique_id=875880492]
+[node name="ShapeGrower" type="CollisionPolygon2D" parent="." unique_id=875880492 groups=["Player"]]
 polygon = PackedVector2Array(0, 0, 50, 0, 50, 50, 0, 50)
 
 [node name="BellPlayer" type="AudioStreamPlayer2D" parent="." unique_id=524456102]

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://xrh0vqhr5y7u"]
 
 [ext_resource type="Theme" uid="uid://dqtwmr0b2w1cx" path="res://new_theme.tres" id="1_u14af"]
-[ext_resource type="Script" uid="uid://8rq2orcs6dy8" path="res://Levels/start_menu.gd" id="1_wxqrh"]
+[ext_resource type="Script" uid="uid://8rq2orcs6dy8" path="res://start_menu.gd" id="1_wxqrh"]
 [ext_resource type="PackedScene" uid="uid://bqws7hgd66mca" path="res://Levels/cutscene_1.tscn" id="2_4lsx2"]
 [ext_resource type="FontFile" uid="uid://bfx7qk4qwioqx" path="res://Plaster-Regular.ttf" id="2_wxqrh"]
 
@@ -75,6 +75,7 @@ offset_left = 712.0
 offset_top = 887.0
 offset_right = 918.0
 offset_bottom = 929.0
+rotation = -0.0011768684
 mouse_default_cursor_shape = 2
 theme = ExtResource("1_u14af")
 theme_override_colors/font_color = Color(0, 0.019607844, 0.003921569, 1)

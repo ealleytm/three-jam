@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://bhy3jw4lq3dlt"]
+
+[ext_resource type="Script" uid="uid://deolv0th6rw1t" path="res://cutscene.gd" id="1_vyr2g"]
+[ext_resource type="PackedScene" uid="uid://03dsywy7xjd" path="res://Levels/Level8.tscn" id="2_vyr2g"]
+[ext_resource type="Theme" uid="uid://dqtwmr0b2w1cx" path="res://new_theme.tres" id="3_ldnp6"]
+[ext_resource type="FontFile" uid="uid://bfx7qk4qwioqx" path="res://Plaster-Regular.ttf" id="4_fo08o"]
+
+[node name="Cutscene" type="Node2D" unique_id=230273653]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2146461471]
+script = ExtResource("1_vyr2g")
+level_to_load = ExtResource("2_vyr2g")
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1071535363]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1979313222]
+offset_left = 80.0
+offset_top = 197.0
+offset_right = 308.0
+offset_bottom = 228.0
+theme = ExtResource("3_ldnp6")
+theme_override_colors/font_color = Color(0.93333334, 0.9254902, 0.8784314, 1)
+text = "Level 2"
+
+[node name="Label2" type="Label" parent="CanvasLayer" unique_id=161844559]
+offset_left = 80.0
+offset_top = 299.0
+offset_right = 528.0
+offset_bottom = 360.0
+theme_override_colors/font_color = Color(0.93333334, 0.9254902, 0.8784314, 1)
+theme_override_fonts/font = ExtResource("4_fo08o")
+theme_override_font_sizes/font_size = 48
+text = "all you need:"
+
+[node name="Label3" type="Label" parent="CanvasLayer" unique_id=1017727408]
+offset_left = 237.0
+offset_top = 585.0
+offset_right = 945.0
+offset_bottom = 684.0
+theme = ExtResource("3_ldnp6")
+theme_override_colors/font_color = Color(0.93333334, 0.9254902, 0.8784314, 1)
+text = "You are the world’s worst Shape Sorcerer, 
+and you have places to be. 
+"
+horizontal_alignment = 2

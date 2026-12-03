@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://b41my1gmpy2q4"]
+
+[ext_resource type="PackedScene" uid="uid://byin1vaukw66e" path="res://player_shape.tscn" id="1_dn5ey"]
+[ext_resource type="Script" uid="uid://x1w24p3holk8" path="res://countdown.gd" id="2_lmyl5"]
+[ext_resource type="Theme" uid="uid://dqtwmr0b2w1cx" path="res://new_theme.tres" id="3_mlbie"]
+[ext_resource type="FontFile" uid="uid://bfx7qk4qwioqx" path="res://Plaster-Regular.ttf" id="4_s3sxq"]
+[ext_resource type="PackedScene" uid="uid://cw3dcok0am1p" path="res://canvas.tscn" id="5_5py54"]
+[ext_resource type="PackedScene" uid="uid://dn1nt8nesudak" path="res://level_door.tscn" id="6_05pb0"]
+[ext_resource type="PackedScene" uid="uid://bgu0i381pi8vg" path="res://Levels/Level2.tscn" id="7_dl8mf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_al877"]
+size = Vector2(300, 300)
+
+[node name="Node2D" type="Node2D" unique_id=381469434]
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=1520139335]
+position = Vector2(0, 303)
+
+[node name="Boundary" type="CollisionPolygon2D" parent="Ground" unique_id=2050294136]
+polygon = PackedVector2Array(0, 697, 1000, 697, 1000, -303, 1060, -342, 1060, 750, -50, 750, -50, -344, 1060, -342, 1000, -303, 0, -300)
+
+[node name="ColorRect" type="ColorRect" parent="Ground" unique_id=1082093435]
+custom_minimum_size = Vector2(1000, 1000)
+offset_left = -46.0
+offset_top = -322.0
+offset_right = 1057.0
+offset_bottom = 747.0
+color = Color(0.17254902, 0.25882354, 0.24705882, 1)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Ground" unique_id=1024521080]
+polygon = PackedVector2Array(280, 335, 225, 400, 175, 435, 175, 550, 700, 550, 700, 400, 1000, 400, 1000, 700, 0, 700, 0, 65, 300, 65, 300, 250)
+
+[node name="ShapeShower" type="Polygon2D" parent="Ground" unique_id=1323349329]
+color = Color(0.12941177, 0.5372549, 0.49411765, 1)
+polygon = PackedVector2Array(280, 335, 225, 400, 175, 435, 175, 550, 700, 550, 700, 400, 1000, 400, 1000, 700, 0, 700, 0, 65, 300, 65, 300, 250)
+
+[node name="Player_Shape" parent="." unique_id=1143244892 instance=ExtResource("1_dn5ey")]
+unique_name_in_owner = true
+angular_damp_mode = 1
+color = Color(0.22352941, 0.6627451, 0.85882354, 1)
+dead_color = Color(0.12941177, 0.5372549, 0.49411765, 1)
+TTK = 5.0
+
+[node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=1440954789]
+
+[node name="Countdown" type="CanvasLayer" parent="CanvasGroup" unique_id=2025885708]
+unique_name_in_owner = true
+script = ExtResource("2_lmyl5")
+
+[node name="Name" type="Label" parent="CanvasGroup/Countdown" unique_id=1811401473]
+offset_left = 87.0
+offset_top = 41.0
+offset_right = 332.0
+offset_bottom = 132.0
+theme = ExtResource("3_mlbie")
+theme_override_colors/font_color = Color(0.12941177, 0.5372549, 0.49411765, 1)
+theme_override_fonts/font = ExtResource("4_s3sxq")
+theme_override_font_sizes/font_size = 72
+text = "name"
+
+[node name="will die in" type="Label" parent="CanvasGroup/Countdown" unique_id=1983917960]
+offset_left = 92.0
+offset_top = 138.0
+offset_right = 194.0
+offset_bottom = 169.0
+theme = ExtResource("3_mlbie")
+theme_override_colors/font_color = Color(0.12941177, 0.5372549, 0.49411765, 1)
+text = "will die in"
+
+[node name="Countdown" type="Label" parent="CanvasGroup/Countdown" unique_id=1837772551]
+offset_left = 197.0
+offset_top = 115.0
+offset_right = 301.0
+offset_bottom = 176.0
+theme_override_colors/font_color = Color(0.12941177, 0.5372549, 0.49411765, 1)
+theme_override_fonts/font = ExtResource("4_s3sxq")
+theme_override_font_sizes/font_size = 48
+text = "3..."
+
+[node name="FlavorText" type="CanvasLayer" parent="CanvasGroup" unique_id=1074165797]
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasGroup/FlavorText" unique_id=1187023858]
+offset_left = 746.0
+offset_top = 361.0
+offset_right = 953.0
+offset_bottom = 615.0
+theme = ExtResource("3_mlbie")
+theme_override_colors/default_color = Color(0.12941177, 0.5372549, 0.49411765, 1)
+text = "Seven eons ago, the first shape was created by the Supreme Shape Sorcerer."
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="CanvasGroup/FlavorText" unique_id=246844770]
+offset_left = 750.0
+offset_top = 721.0
+offset_right = 963.0
+offset_bottom = 975.0
+theme = ExtResource("3_mlbie")
+theme_override_colors/default_color = Color(0.17254902, 0.25882354, 0.24705882, 1)
+text = "From that shape, the universe was born."
+
+[node name="Canvas" parent="CanvasGroup" unique_id=1543081553 instance=ExtResource("5_5py54")]
+visible = false
+drawing_size_height = 300
+drawing_size_width = 300
+drawing_origin_x = 700
+drawing_origin_y = 400
+
+[node name="LevelDoor" parent="." unique_id=1244421062 instance=ExtResource("6_05pb0")]
+position = Vector2(95, 268)
+color_border = Color(0.22352941, 0.6627451, 0.85882354, 1)
+color = Color(0.17254902, 0.25882354, 0.24705882, 1)
+level_to_load = ExtResource("7_dl8mf")
+
+[node name="OoberGoober" type="Area2D" parent="." unique_id=1569537710]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OoberGoober" unique_id=2084230454]
+position = Vector2(850, 550)
+shape = SubResource("RectangleShape2D_al877")
+
+[connection signal="restart" from="Player_Shape" to="CanvasGroup/Canvas" method="_on_player_shape_restart"]
+[connection signal="body_entered" from="OoberGoober" to="Player_Shape" method="_on_oober_goober_body_entered"]

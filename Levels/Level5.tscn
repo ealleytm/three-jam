@@ -6,7 +6,7 @@
 [ext_resource type="FontFile" uid="uid://bfx7qk4qwioqx" path="res://Plaster-Regular.ttf" id="4_31wo2"]
 [ext_resource type="PackedScene" uid="uid://cw3dcok0am1p" path="res://canvas.tscn" id="5_w1sat"]
 [ext_resource type="PackedScene" uid="uid://dn1nt8nesudak" path="res://level_door.tscn" id="6_f6i8f"]
-[ext_resource type="PackedScene" uid="uid://bgu0i381pi8vg" path="res://Levels/Level2.tscn" id="7_31wo2"]
+[ext_resource type="PackedScene" uid="uid://cpi371lka6i2a" path="res://Levels/cutscene_6.tscn" id="7_f6i8f"]
 
 [node name="Node2D" type="Node2D" unique_id=381469434]
 
@@ -136,6 +136,6 @@ position = Vector2(117, 431)
 rotation = 0.05235988
 color_border = Color(0.22352941, 0.6627451, 0.85882354, 1)
 color = Color(0.17254902, 0.25882354, 0.24705882, 1)
-level_to_load = ExtResource("7_31wo2")
+level_to_load = ExtResource("7_f6i8f")
 
 [connection signal="restart" from="Player_Shape" to="CanvasGroup/Canvas" method="_on_player_shape_restart"]

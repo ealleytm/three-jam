@@ -8,6 +8,9 @@
 [ext_resource type="PackedScene" uid="uid://dn1nt8nesudak" path="res://level_door.tscn" id="6_05pb0"]
 [ext_resource type="PackedScene" uid="uid://bgu0i381pi8vg" path="res://Levels/Level2.tscn" id="7_dl8mf"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_al877"]
+size = Vector2(300, 300)
+
 [node name="Node2D" type="Node2D" unique_id=381469434]
 
 [node name="Ground" type="StaticBody2D" parent="." unique_id=1520139335]
@@ -31,7 +34,7 @@ polygon = PackedVector2Array(280, 335, 225, 400, 175, 435, 175, 550, 700, 550, 7
 color = Color(0.12941177, 0.5372549, 0.49411765, 1)
 polygon = PackedVector2Array(280, 335, 225, 400, 175, 435, 175, 550, 700, 550, 700, 400, 1000, 400, 1000, 700, 0, 700, 0, 65, 300, 65, 300, 250)
 
-[node name="Player_Shape" parent="." unique_id=1143244892 groups=["Player"] instance=ExtResource("1_dn5ey")]
+[node name="Player_Shape" parent="." unique_id=1143244892 instance=ExtResource("1_dn5ey")]
 unique_name_in_owner = true
 angular_damp_mode = 1
 color = Color(0.22352941, 0.6627451, 0.85882354, 1)
@@ -100,7 +103,7 @@ drawing_size_height = 300
 drawing_size_width = 300
 drawing_origin_x = 700
 drawing_origin_y = 400
-drawing_color = Color(0.17254902, 0.25882354, 0.24705882, 1)
+ink_color = Color(0.27752772, 0.27752772, 0.27752772, 1)
 
 [node name="LevelDoor" parent="." unique_id=1244421062 instance=ExtResource("6_05pb0")]
 position = Vector2(95, 268)
@@ -108,4 +111,12 @@ color_border = Color(0.22352941, 0.6627451, 0.85882354, 1)
 color = Color(0.17254902, 0.25882354, 0.24705882, 1)
 level_to_load = ExtResource("7_dl8mf")
 
+[node name="OoberGoober" type="Area2D" parent="." unique_id=1569537710]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OoberGoober" unique_id=2084230454]
+position = Vector2(850, 550)
+shape = SubResource("RectangleShape2D_al877")
+
 [connection signal="restart" from="Player_Shape" to="CanvasGroup/Canvas" method="_on_player_shape_restart"]
+[connection signal="body_entered" from="OoberGoober" to="Player_Shape" method="_on_oober_goober_body_entered"]
+[connection signal="body_exited" from="OoberGoober" to="Player_Shape" method="_on_oober_goober_body_exited"]
