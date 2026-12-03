@@ -77,30 +77,17 @@ text = "3..."
 [node name="FlavorText" type="CanvasLayer" parent="CanvasGroup" unique_id=1074165797]
 
 [node name="RichTextLabel" type="RichTextLabel" parent="CanvasGroup/FlavorText" unique_id=1187023858]
-offset_left = 22.0
-offset_top = 554.0
-offset_right = 329.0
-offset_bottom = 808.0
+offset_left = 37.0
+offset_top = 913.0
+offset_right = 518.0
+offset_bottom = 1167.0
 theme = ExtResource("3_ageof")
-theme_override_colors/default_color = Color(0.12941177, 0.5372549, 0.49411765, 1)
-text = "This is a level. This is also a place for some clever text discussing the level... if you want to do that."
-
-[node name="RichTextLabel2" type="RichTextLabel" parent="CanvasGroup/FlavorText" unique_id=246844770]
-offset_left = 630.0
-offset_top = 925.0
-offset_right = 974.0
-offset_bottom = 1179.0
-theme = ExtResource("3_ageof")
-theme_override_colors/default_color = Color(0.17254902, 0.25882354, 0.24705882, 1)
-text = "Could even put it on the ground. Idc lol
+theme_override_colors/default_color = Color(0.7950324, 0.00010473251, 0.6586402, 1)
+text = "You are the world’s worst Shape Sorcerer, and you have places to be. 
 "
 
 [node name="Canvas" parent="CanvasGroup" unique_id=1543081553 instance=ExtResource("5_l7ouy")]
 visible = false
-drawing_size_height = 200
-drawing_size_width = 250
-drawing_origin_x = 218
-drawing_origin_y = 609
 drawing_rotation = 56.0
 
 [node name="LevelDoor" parent="." unique_id=1244421062 instance=ExtResource("6_ageof")]

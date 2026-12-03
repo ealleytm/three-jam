@@ -19,10 +19,6 @@ var shape_name
 
 signal shape_named
 
-@export_range(0, 1000) var drawing_size_height = 100
-@export_range(0, 1000) var drawing_size_width = 500
-@export_range(0, 1000) var drawing_origin_x = 150
-@export_range(0, 1000) var drawing_origin_y = 650
 @export var drawing_rotation = 0.0
 @export var bg_color : Color
 @export var canvas_color : Color
@@ -34,9 +30,6 @@ func _ready():
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	cursor = get_node("Cursor")
 	drawable_area = get_node("DrawableArea")
-	drawable_area.size = Vector2(drawing_size_width, drawing_size_height)
-	drawable_area.position = Vector2(drawing_origin_x, drawing_origin_y)
-	drawable_area.rotation_degrees = drawing_rotation
 	get_node("Frame").color = bg_color
 	cursor.color = ink_color
 	

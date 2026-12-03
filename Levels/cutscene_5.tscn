@@ -17,34 +17,34 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 1)
+color = Color(0.5803922, 0.40784314, 0.27450982, 1)
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=1979313222]
-offset_left = 80.0
-offset_top = 197.0
-offset_right = 308.0
-offset_bottom = 228.0
+offset_left = 842.0
+offset_top = 218.0
+offset_right = 1070.0
+offset_bottom = 249.0
 theme = ExtResource("3_heb48")
-theme_override_colors/font_color = Color(0.93333334, 0.9254902, 0.8784314, 1)
-text = "Level 2"
+theme_override_colors/font_color = Color(0.9098039, 0.5294118, 0.11764706, 1)
+text = "Level 5"
 
 [node name="Label2" type="Label" parent="CanvasLayer" unique_id=161844559]
-offset_left = 80.0
-offset_top = 299.0
-offset_right = 528.0
-offset_bottom = 360.0
-theme_override_colors/font_color = Color(0.93333334, 0.9254902, 0.8784314, 1)
+offset_left = 574.0
+offset_top = 320.0
+offset_right = 1022.0
+offset_bottom = 381.0
+theme_override_colors/font_color = Color(0.9098039, 0.5294118, 0.11764706, 1)
 theme_override_fonts/font = ExtResource("4_jhib5")
 theme_override_font_sizes/font_size = 48
-text = "all you need:"
+text = "living room"
 
 [node name="Label3" type="Label" parent="CanvasLayer" unique_id=1017727408]
 offset_left = 237.0
-offset_top = 585.0
+offset_top = 826.0
 offset_right = 945.0
-offset_bottom = 684.0
+offset_bottom = 925.0
 theme = ExtResource("3_heb48")
-theme_override_colors/font_color = Color(0.93333334, 0.9254902, 0.8784314, 1)
+theme_override_colors/font_color = Color(0.9098039, 0.5294118, 0.11764706, 1)
 text = "You are the world’s worst Shape Sorcerer, 
 and you have places to be. 
 "

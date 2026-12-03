@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://to3bk2y1xjfn"]
 
+[ext_resource type="Texture2D" uid="uid://clgp4uw4lctqa" path="res://Level_6.png" id="1_d8brc"]
 [ext_resource type="PackedScene" uid="uid://byin1vaukw66e" path="res://player_shape.tscn" id="1_qityn"]
 [ext_resource type="Script" uid="uid://x1w24p3holk8" path="res://countdown.gd" id="2_4nwli"]
 [ext_resource type="Theme" uid="uid://dqtwmr0b2w1cx" path="res://new_theme.tres" id="3_ij6rv"]
@@ -8,15 +9,26 @@
 [ext_resource type="PackedScene" uid="uid://dn1nt8nesudak" path="res://level_door.tscn" id="6_ij6rv"]
 [ext_resource type="PackedScene" uid="uid://kkmg5poyj3y0" path="res://Levels/cutscene_7.tscn" id="7_ij6rv"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d8brc"]
+size = Vector2(298.25, 297.75)
+
 [node name="Node2D" type="Node2D" unique_id=381469434]
 
 [node name="Ground" type="StaticBody2D" parent="." unique_id=1520139335]
 position = Vector2(0, 303)
 
+[node name="TextureRect" type="TextureRect" parent="Ground" unique_id=113792101]
+custom_maximum_size = Vector2(1000, 1000)
+offset_top = -303.0
+offset_right = 1000.0
+offset_bottom = 697.0
+texture = ExtResource("1_d8brc")
+
 [node name="Boundary" type="CollisionPolygon2D" parent="Ground" unique_id=2050294136]
 polygon = PackedVector2Array(0, 697, 1000, 697, 1000, -303, 1060, -342, 1060, 750, -50, 750, -50, -344, 1060, -342, 1000, -303, 0, -300)
 
 [node name="ColorRect" type="ColorRect" parent="Ground" unique_id=1082093435]
+visible = false
 custom_minimum_size = Vector2(1000, 1000)
 offset_left = -29.0
 offset_top = -310.0
@@ -28,6 +40,7 @@ color = Color(0.17254902, 0.25882354, 0.24705882, 1)
 polygon = PackedVector2Array(1000, 450, 1000, 700, 0, 700, 0, 600, 830, 600, 830, 450)
 
 [node name="ShapeShower" type="Polygon2D" parent="Ground" unique_id=1323349329]
+visible = false
 color = Color(0.12941177, 0.5372549, 0.49411765, 1)
 polygon = PackedVector2Array(1000, 450, 1000, 700, 0, 700, 0, 600, 830, 600, 830, 450)
 
@@ -36,6 +49,7 @@ position = Vector2(162.5, -134.5)
 polygon = PackedVector2Array(575, 650, 350, 650, 350, 325, 575, 325)
 
 [node name="ShapeShower2" type="Polygon2D" parent="Ground" unique_id=527518413]
+visible = false
 position = Vector2(162.5, -134.5)
 color = Color(0.12941177, 0.5372549, 0.49411765, 1)
 polygon = PackedVector2Array(575, 650, 350, 650, 350, 325, 575, 325)
@@ -43,9 +57,10 @@ polygon = PackedVector2Array(575, 650, 350, 650, 350, 325, 575, 325)
 [node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Ground" unique_id=98301438]
 position = Vector2(231, 548)
 rotation = 4.712389
-polygon = PackedVector2Array(900, 595, 900, 770, 180, 770, 180, 595)
+polygon = PackedVector2Array(833, 623, 900, 770, 262.51462, 769.99994, 221, 758, 189, 727, 180, 683.98956, 191, 641, 222, 608, 259.94882, 595, 771.87756, 595)
 
 [node name="ShapeShower3" type="Polygon2D" parent="Ground" unique_id=817178590]
+visible = false
 position = Vector2(231, 548)
 rotation = 4.712389
 color = Color(0.12941177, 0.5372549, 0.49411765, 1)
@@ -54,8 +69,8 @@ polygon = PackedVector2Array(900, 595, 900, 770, 180, 770, 180, 595)
 [node name="Player_Shape" parent="." unique_id=1143244892 instance=ExtResource("1_qityn")]
 unique_name_in_owner = true
 angular_damp_mode = 1
-color = Color(0.22352941, 0.6627451, 0.85882354, 1)
-dead_color = Color(0.12941177, 0.5372549, 0.49411765, 1)
+color = Color(0.17254902, 0.25882354, 0.24705882, 1)
+dead_color = Color(0.8117647, 0.09411765, 0.06666667, 1)
 TTK = 5.0
 
 [node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=1440954789]
@@ -65,31 +80,31 @@ unique_name_in_owner = true
 script = ExtResource("2_4nwli")
 
 [node name="Name" type="Label" parent="CanvasGroup/Countdown" unique_id=1811401473]
-offset_left = 252.0
-offset_top = 214.0
-offset_right = 497.0
-offset_bottom = 305.0
+offset_left = 22.0
+offset_top = 39.0
+offset_right = 267.0
+offset_bottom = 130.0
 theme = ExtResource("3_ij6rv")
-theme_override_colors/font_color = Color(0.12941177, 0.5372549, 0.49411765, 1)
+theme_override_colors/font_color = Color(0.8117647, 0.09411765, 0.06666667, 1)
 theme_override_fonts/font = ExtResource("4_d8brc")
 theme_override_font_sizes/font_size = 72
 text = "name"
 
 [node name="will die in" type="Label" parent="CanvasGroup/Countdown" unique_id=1983917960]
-offset_left = 257.0
-offset_top = 311.0
-offset_right = 359.0
-offset_bottom = 342.0
+offset_left = 27.0
+offset_top = 136.0
+offset_right = 129.0
+offset_bottom = 167.0
 theme = ExtResource("3_ij6rv")
-theme_override_colors/font_color = Color(0.12941177, 0.5372549, 0.49411765, 1)
+theme_override_colors/font_color = Color(0.8117647, 0.09411765, 0.06666667, 1)
 text = "will die in"
 
 [node name="Countdown" type="Label" parent="CanvasGroup/Countdown" unique_id=1389173471]
-offset_left = 362.0
-offset_top = 288.0
-offset_right = 466.0
-offset_bottom = 349.0
-theme_override_colors/font_color = Color(0.12941177, 0.5372549, 0.49411765, 1)
+offset_left = 132.0
+offset_top = 113.0
+offset_right = 236.0
+offset_bottom = 174.0
+theme_override_colors/font_color = Color(0.8117647, 0.09411765, 0.06666667, 1)
 theme_override_fonts/font = ExtResource("4_d8brc")
 theme_override_font_sizes/font_size = 48
 text = "3..."
@@ -97,51 +112,44 @@ text = "3..."
 [node name="FlavorText" type="CanvasLayer" parent="CanvasGroup" unique_id=1074165797]
 
 [node name="RichTextLabel" type="RichTextLabel" parent="CanvasGroup/FlavorText" unique_id=1187023858]
-offset_left = 653.0
-offset_top = 312.0
-offset_right = 960.0
-offset_bottom = 566.0
+offset_left = 25.0
+offset_top = 486.0
+offset_right = 501.0
+offset_bottom = 740.0
 theme = ExtResource("3_ij6rv")
-theme_override_colors/default_color = Color(0.12941177, 0.5372549, 0.49411765, 1)
-text = "This is a level. This is also a place for some clever text discussing the level... if you want to do that."
-
-[node name="RichTextLabel2" type="RichTextLabel" parent="CanvasGroup/FlavorText" unique_id=246844770]
-offset_left = 805.0
-offset_top = 766.0
-offset_right = 1149.0
-offset_bottom = 1020.0
-theme = ExtResource("3_ij6rv")
-theme_override_colors/default_color = Color(0.17254902, 0.25882354, 0.24705882, 1)
-text = "Could even put it on the ground. Idc lol
-"
-
-[node name="RichTextLabel3" type="RichTextLabel" parent="CanvasGroup/FlavorText" unique_id=1186752926]
-offset_left = 93.0
-offset_top = 289.0
-offset_right = 147.0
-offset_bottom = 325.0
-theme = ExtResource("3_ij6rv")
-theme_override_colors/default_color = Color(0.12941177, 0.5372549, 0.49411765, 1)
-text = "End
-"
-
-[node name="RichTextLabel4" type="RichTextLabel" parent="CanvasGroup/FlavorText" unique_id=303828043]
-offset_left = 1011.0
-offset_top = 615.0
-offset_right = 1076.0
-offset_bottom = 651.0
-theme = ExtResource("3_ij6rv")
-theme_override_colors/default_color = Color(0.12941177, 0.5372549, 0.49411765, 1)
-text = "Start
-"
+theme_override_colors/default_color = Color(0.8117647, 0.09411765, 0.06666667, 1)
+text = "They aspired to reach the heights of the Supreme Shape Sorcerer. Though they almost succeeded, they failed to achieve True Shape Omnipotence. "
 
 [node name="Canvas" parent="CanvasGroup" unique_id=1543081553 instance=ExtResource("5_uj6fh")]
 visible = false
-drawing_size_height = 200
-drawing_size_width = 250
-drawing_origin_x = 218
-drawing_origin_y = 609
 drawing_rotation = 56.0
+bg_color = Color(0.8117647, 0.09411765, 0.06666667, 1)
+canvas_color = Color(0.93333334, 0.9254902, 0.8784314, 1)
+ink_color = Color(0.17254902, 0.25882354, 0.24705882, 1)
+
+[node name="DrawableArea" parent="CanvasGroup/Canvas" index="1" unique_id=1805431838]
+offset_left = 25.0
+offset_top = 604.0
+offset_right = -677.0
+offset_bottom = -94.0
+
+[node name="LineEdit" parent="CanvasGroup/Canvas" index="4" unique_id=442196905]
+offset_left = 419.0
+offset_top = 295.0
+offset_right = 674.0
+offset_bottom = 356.0
+
+[node name="Button" parent="CanvasGroup/Canvas/LineEdit" index="2" unique_id=140687654]
+offset_left = 347.0
+offset_top = 409.0
+offset_right = 553.0
+offset_bottom = 451.0
+
+[node name="Reset" parent="CanvasGroup/Canvas/LineEdit" index="3" unique_id=538740503]
+offset_left = 414.0
+offset_top = -273.0
+offset_right = 552.0
+offset_bottom = -231.0
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=511451576]
 visible = false
@@ -154,8 +162,18 @@ color = Color(1, 1, 1, 0.29411766)
 [node name="LevelDoor" parent="." unique_id=1244421062 instance=ExtResource("6_ij6rv")]
 position = Vector2(927.00006, 678)
 scale = Vector2(0.75, 0.75)
-color_border = Color(0.22352941, 0.6627451, 0.85882354, 1)
-color = Color(0.17254902, 0.25882354, 0.24705882, 1)
+color_border = Color(0.17254902, 0.25882354, 0.24705882, 1)
+color = Color(0.8117647, 0.09411765, 0.06666667, 1)
 level_to_load = ExtResource("7_ij6rv")
 
+[node name="OoberGoober" type="Area2D" parent="." unique_id=2142972346]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OoberGoober" unique_id=598784404]
+position = Vector2(172.875, 756.875)
+shape = SubResource("RectangleShape2D_d8brc")
+
 [connection signal="restart" from="Player_Shape" to="CanvasGroup/Canvas" method="_on_player_shape_restart"]
+[connection signal="body_entered" from="OoberGoober" to="Player_Shape" method="_on_oober_goober_body_entered"]
+[connection signal="body_exited" from="OoberGoober" to="Player_Shape" method="_on_oober_goober_body_exited"]
+
+[editable path="CanvasGroup/Canvas"]
