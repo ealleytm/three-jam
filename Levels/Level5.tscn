@@ -101,6 +101,7 @@ Over time, the Shape Sorcerer’s powers expanded to control both shape and time
 "
 
 [node name="Canvas" parent="CanvasGroup" unique_id=1543081553 instance=ExtResource("5_w1sat")]
+visible = false
 drawing_rotation = 56.0
 bg_color = Color(0.9098039, 0.5294118, 0.11764706, 1)
 canvas_color = Color(0.5803922, 0.40784314, 0.27450982, 1)

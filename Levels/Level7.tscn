@@ -50,7 +50,7 @@ unique_name_in_owner = true
 angular_damp_mode = 1
 color = Color(0, 0.019607844, 0.003921569, 1)
 dead_color = Color(0.93333334, 0.9254902, 0.8784314, 1)
-TTK = 5.0
+TTK = 4.0
 
 [node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=1440954789]
 
@@ -131,6 +131,7 @@ offset_right = 659.0
 offset_bottom = -20.0
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=511451576]
+visible = false
 offset_left = 28.0
 offset_top = 202.0
 offset_right = 278.0
@@ -151,5 +152,7 @@ position = Vector2(152.5, 349.4375)
 shape = SubResource("RectangleShape2D_s6fot")
 
 [connection signal="restart" from="Player_Shape" to="CanvasGroup/Canvas" method="_on_player_shape_restart"]
+[connection signal="body_entered" from="OoberGoober" to="Player_Shape" method="_on_oober_goober_body_entered"]
+[connection signal="body_exited" from="OoberGoober" to="Player_Shape" method="_on_oober_goober_body_exited"]
 
 [editable path="CanvasGroup/Canvas"]

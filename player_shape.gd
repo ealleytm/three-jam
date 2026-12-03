@@ -54,8 +54,8 @@ func start_new_shape(new_shape, new_name):
 	await bell_sound.finished
 	restart.emit()
 
-@export var SPEED = 400.0
-@export var JUMP_VELOCITY = 7500
+@export var SPEED = 350.0
+@export var JUMP_VELOCITY = 10000
 
 func die():
 	set_deferred("freeze", true)

@@ -71,7 +71,7 @@ unique_name_in_owner = true
 angular_damp_mode = 1
 color = Color(0.17254902, 0.25882354, 0.24705882, 1)
 dead_color = Color(0.8117647, 0.09411765, 0.06666667, 1)
-TTK = 5.0
+TTK = 8.0
 
 [node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=1440954789]
 
