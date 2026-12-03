@@ -20,32 +20,32 @@ grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=1979313222]
-offset_left = 80.0
-offset_top = 197.0
-offset_right = 308.0
-offset_bottom = 228.0
+offset_left = 841.0
+offset_top = 76.0
+offset_right = 1069.0
+offset_bottom = 107.0
 theme = ExtResource("3_ldnp6")
 theme_override_colors/font_color = Color(0.93333334, 0.9254902, 0.8784314, 1)
 text = "Level 2"
 
 [node name="Label2" type="Label" parent="CanvasLayer" unique_id=161844559]
-offset_left = 80.0
-offset_top = 299.0
-offset_right = 528.0
-offset_bottom = 360.0
+offset_left = 703.0
+offset_top = 190.0
+offset_right = 1151.0
+offset_bottom = 251.0
 theme_override_colors/font_color = Color(0.93333334, 0.9254902, 0.8784314, 1)
 theme_override_fonts/font = ExtResource("4_fo08o")
 theme_override_font_sizes/font_size = 48
-text = "all you need:"
+text = "atrium"
 
 [node name="Label3" type="Label" parent="CanvasLayer" unique_id=1017727408]
-offset_left = 237.0
-offset_top = 585.0
-offset_right = 945.0
-offset_bottom = 684.0
+offset_left = 585.00006
+offset_top = 249.00003
+offset_right = 1293.0
+offset_bottom = 348.00006
+rotation = 0.7853982
 theme = ExtResource("3_ldnp6")
 theme_override_colors/font_color = Color(0.93333334, 0.9254902, 0.8784314, 1)
 text = "You are the world’s worst Shape Sorcerer, 
 and you have places to be. 
 "
-horizontal_alignment = 2
