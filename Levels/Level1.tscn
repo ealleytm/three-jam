@@ -102,7 +102,7 @@ drawing_origin_x = 800
 drawing_origin_y = 500
 
 [node name="LevelDoor" parent="." unique_id=1244421062 instance=ExtResource("6_05pb0")]
-position = Vector2(94, 268)
+position = Vector2(95, 268)
 color_border = Color(0.22352941, 0.6627451, 0.85882354, 1)
 color = Color(0.17254902, 0.25882354, 0.24705882, 1)
 level_to_load = ExtResource("7_dl8mf")
