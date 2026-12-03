@@ -47,6 +47,7 @@ polygon = PackedVector2Array(300, 650, 450, 650, 450, 500, 550, 500, 550, 200, 8
 
 [node name="Player_Shape" parent="." unique_id=1143244892 instance=ExtResource("1_gxfhd")]
 unique_name_in_owner = true
+position = Vector2(1, 0)
 angular_damp_mode = 1
 color = Color(0, 0.019607844, 0.003921569, 1)
 dead_color = Color(0.93333334, 0.9254902, 0.8784314, 1)
@@ -60,9 +61,9 @@ script = ExtResource("2_4km2w")
 
 [node name="Name" type="Label" parent="CanvasGroup/Countdown" unique_id=1811401473]
 offset_left = 421.0
-offset_top = 36.0
+offset_top = 57.0
 offset_right = 666.0
-offset_bottom = 127.0
+offset_bottom = 148.0
 theme = ExtResource("3_58uy7")
 theme_override_colors/font_color = Color(0.22352941, 0.6627451, 0.85882354, 1)
 theme_override_fonts/font = ExtResource("4_s6fot")
@@ -71,18 +72,18 @@ text = "name"
 
 [node name="will die in" type="Label" parent="CanvasGroup/Countdown" unique_id=1983917960]
 offset_left = 426.0
-offset_top = 133.0
+offset_top = 154.0
 offset_right = 528.0
-offset_bottom = 164.0
+offset_bottom = 185.0
 theme = ExtResource("3_58uy7")
 theme_override_colors/font_color = Color(0.22352941, 0.6627451, 0.85882354, 1)
 text = "will die in"
 
 [node name="Countdown" type="Label" parent="CanvasGroup/Countdown" unique_id=1579495415]
 offset_left = 531.0
-offset_top = 110.0
+offset_top = 131.0
 offset_right = 635.0
-offset_bottom = 171.0
+offset_bottom = 192.0
 theme_override_colors/font_color = Color(0.22352941, 0.6627451, 0.85882354, 1)
 theme_override_fonts/font = ExtResource("4_s6fot")
 theme_override_font_sizes/font_size = 48
@@ -139,7 +140,7 @@ offset_bottom = 502.0
 color = Color(1, 1, 1, 0.29411766)
 
 [node name="LevelDoor" parent="." unique_id=1244421062 instance=ExtResource("6_58uy7")]
-position = Vector2(800, 300)
+position = Vector2(799, 300)
 rotation = 3.1415927
 color_border = Color(0, 0.019607844, 0.003921569, 1)
 color = Color(0.93333334, 0.9254902, 0.8784314, 1)

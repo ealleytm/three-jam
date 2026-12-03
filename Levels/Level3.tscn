@@ -56,7 +56,7 @@ polygon = PackedVector2Array(365, 400, 475, 653, 600, 400, 1000, 350, 1000, 700,
 [node name="Player_Shape" parent="." unique_id=1143244892 instance=ExtResource("1_yd8fq")]
 unique_name_in_owner = true
 angular_damp_mode = 1
-color = Color(0.93333334, 0.9254902, 0.8784314, 1)
+color = Color(0.22352941, 0.6627451, 0.85882354, 1)
 dead_color = Color(0.12941177, 0.5372549, 0.49411765, 1)
 
 [node name="CanvasGroup" type="CanvasGroup" parent="." unique_id=1440954789]
@@ -124,7 +124,7 @@ visible = false
 drawing_rotation = 56.0
 bg_color = Color(0.12941177, 0.5372549, 0.49411765, 1)
 canvas_color = Color(0.17254902, 0.25882354, 0.24705882, 1)
-ink_color = Color(0.93333334, 0.9254902, 0.8784314, 1)
+ink_color = Color(0.22352941, 0.6627451, 0.85882354, 1)
 
 [node name="DrawableArea" parent="CanvasGroup/Canvas" index="1" unique_id=1805431838]
 offset_left = 6.0
@@ -166,7 +166,7 @@ color = Color(1, 1, 1, 0.29411766)
 [node name="LevelDoor" parent="." unique_id=1244421062 instance=ExtResource("6_4cgce")]
 position = Vector2(659, 315)
 rotation = -0.4660029
-color_border = Color(0.93333334, 0.9254902, 0.8784314, 1)
+color_border = Color(0.22352941, 0.6627451, 0.85882354, 1)
 color = Color(0.12941177, 0.5372549, 0.49411765, 1)
 level_to_load = ExtResource("8_twi1l")
 

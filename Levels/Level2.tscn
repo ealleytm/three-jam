@@ -41,7 +41,7 @@ polygon = PackedVector2Array(398, 424, 461, 647, 597, 647, 597, 402, 732, 402, 7
 [node name="Player_Shape" parent="." unique_id=1143244892 instance=ExtResource("1_v115i")]
 unique_name_in_owner = true
 angular_damp_mode = 1
-color = Color(1, 0, 0, 1)
+color = Color(0.2784314, 0, 0.3882353, 1)
 dead_color = Color(0, 0.019607844, 0.003921569, 1)
 TTK = 5.0
 
@@ -109,7 +109,7 @@ text = "until humankind first discovered the secrets of Shape Sorcery.
 visible = false
 drawing_rotation = 56.0
 canvas_color = Color(0.5137255, 0.12941177, 0.38039216, 1)
-ink_color = Color(1, 0, 0, 1)
+ink_color = Color(0.2784314, 0, 0.3882353, 1)
 
 [node name="DrawableArea" parent="CanvasGroup/Canvas" index="1" unique_id=1805431838]
 offset_left = 13.000046
@@ -150,7 +150,7 @@ color = Color(1, 1, 1, 0.29411766)
 
 [node name="LevelDoor" parent="." unique_id=1244421062 instance=ExtResource("6_jglcl")]
 position = Vector2(908, 605)
-color_border = Color(1, 0, 0, 1)
+color_border = Color(0.2784314, 0, 0.3882353, 1)
 color = Color(0, 0.019607844, 0.003921569, 1)
 level_to_load = ExtResource("7_w0h0a")
 
