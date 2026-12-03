@@ -5,6 +5,8 @@
 [ext_resource type="Theme" uid="uid://dqtwmr0b2w1cx" path="res://new_theme.tres" id="3_4cgce"]
 [ext_resource type="FontFile" uid="uid://bfx7qk4qwioqx" path="res://Plaster-Regular.ttf" id="4_twi1l"]
 [ext_resource type="PackedScene" uid="uid://cw3dcok0am1p" path="res://canvas.tscn" id="5_q5lgr"]
+[ext_resource type="PackedScene" uid="uid://dn1nt8nesudak" path="res://level_door.tscn" id="6_4cgce"]
+[ext_resource type="PackedScene" uid="uid://bgu0i381pi8vg" path="res://Levels/Level2.tscn" id="7_twi1l"]
 
 [node name="Node2D" type="Node2D" unique_id=381469434]
 
@@ -130,11 +132,19 @@ drawing_origin_y = 609
 drawing_rotation = 56.0
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=511451576]
+visible = false
 offset_left = 4.0000024
 offset_top = 425.0
 offset_right = 304.0
 offset_bottom = 725.0
 rotation = -0.06981317
 color = Color(1, 1, 1, 0.29411766)
+
+[node name="LevelDoor" parent="." unique_id=1244421062 instance=ExtResource("6_4cgce")]
+position = Vector2(659, 313.99994)
+rotation = -0.4660029
+color_border = Color(0.22352941, 0.6627451, 0.85882354, 1)
+color = Color(0.17254902, 0.25882354, 0.24705882, 1)
+level_to_load = ExtResource("7_twi1l")
 
 [connection signal="restart" from="Player_Shape" to="CanvasGroup/Canvas" method="_on_player_shape_restart"]

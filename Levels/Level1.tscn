@@ -25,11 +25,11 @@ offset_bottom = 747.0
 color = Color(0.17254902, 0.25882354, 0.24705882, 1)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Ground" unique_id=1024521080]
-polygon = PackedVector2Array(280, 335, 225, 400, 175, 435, 175, 550, 750, 550, 750, 400, 1000, 400, 1000, 700, 0, 700, 0, 65, 300, 65, 300, 250)
+polygon = PackedVector2Array(280, 335, 225, 400, 175, 435, 175, 550, 700, 550, 700, 400, 1000, 400, 1000, 700, 0, 700, 0, 65, 300, 65, 300, 250)
 
 [node name="ShapeShower" type="Polygon2D" parent="Ground" unique_id=1323349329]
 color = Color(0.12941177, 0.5372549, 0.49411765, 1)
-polygon = PackedVector2Array(280, 335, 225, 400, 175, 435, 175, 550, 750, 550, 750, 400, 1000, 400, 1000, 700, 0, 700, 0, 65, 300, 65, 300, 250)
+polygon = PackedVector2Array(280, 335, 225, 400, 175, 435, 175, 550, 700, 550, 700, 400, 1000, 400, 1000, 700, 0, 700, 0, 65, 300, 65, 300, 250)
 
 [node name="Player_Shape" parent="." unique_id=1143244892 groups=["Player"] instance=ExtResource("1_dn5ey")]
 unique_name_in_owner = true
@@ -86,9 +86,9 @@ theme_override_colors/default_color = Color(0.12941177, 0.5372549, 0.49411765, 1
 text = "Seven eons ago, the first shape was created by the Supreme Shape Sorcerer."
 
 [node name="RichTextLabel2" type="RichTextLabel" parent="CanvasGroup/FlavorText" unique_id=246844770]
-offset_left = 772.0
+offset_left = 750.0
 offset_top = 721.0
-offset_right = 985.0
+offset_right = 963.0
 offset_bottom = 975.0
 theme = ExtResource("3_mlbie")
 theme_override_colors/default_color = Color(0.17254902, 0.25882354, 0.24705882, 1)
@@ -96,10 +96,10 @@ text = "From that shape, the universe was born."
 
 [node name="Canvas" parent="CanvasGroup" unique_id=1543081553 instance=ExtResource("5_5py54")]
 visible = false
-drawing_size_height = 200
-drawing_size_width = 200
-drawing_origin_x = 800
-drawing_origin_y = 500
+drawing_size_height = 300
+drawing_size_width = 300
+drawing_origin_x = 700
+drawing_origin_y = 400
 
 [node name="LevelDoor" parent="." unique_id=1244421062 instance=ExtResource("6_05pb0")]
 position = Vector2(95, 268)

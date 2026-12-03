@@ -5,6 +5,7 @@
 [ext_resource type="Theme" uid="uid://dqtwmr0b2w1cx" path="res://new_theme.tres" id="3_w0h0a"]
 [ext_resource type="FontFile" uid="uid://bfx7qk4qwioqx" path="res://Plaster-Regular.ttf" id="4_m3ha0"]
 [ext_resource type="PackedScene" uid="uid://cw3dcok0am1p" path="res://canvas.tscn" id="5_vd23k"]
+[ext_resource type="PackedScene" uid="uid://dn1nt8nesudak" path="res://level_door.tscn" id="6_jglcl"]
 
 [node name="Node2D" type="Node2D" unique_id=381469434]
 
@@ -103,16 +104,6 @@ theme_override_colors/default_color = Color(0.12941177, 0.5372549, 0.49411765, 1
 text = "End
 "
 
-[node name="RichTextLabel4" type="RichTextLabel" parent="CanvasGroup/FlavorText" unique_id=303828043]
-offset_left = 868.0
-offset_top = 624.0
-offset_right = 933.0
-offset_bottom = 660.0
-theme = ExtResource("3_w0h0a")
-theme_override_colors/default_color = Color(0.12941177, 0.5372549, 0.49411765, 1)
-text = "Start
-"
-
 [node name="Canvas" parent="CanvasGroup" unique_id=1543081553 instance=ExtResource("5_vd23k")]
 visible = false
 drawing_size_height = 200
@@ -122,11 +113,18 @@ drawing_origin_y = 609
 drawing_rotation = 56.0
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=511451576]
+visible = false
 offset_left = 217.99998
 offset_top = 609.0
 offset_right = 418.0
 offset_bottom = 859.0
 rotation = 0.9773844
 color = Color(1, 1, 1, 0.29411766)
+
+[node name="LevelDoor" parent="." unique_id=1244421062 instance=ExtResource("6_jglcl")]
+position = Vector2(908, 602)
+color_border = Color(0.22352941, 0.6627451, 0.85882354, 1)
+color = Color(0.17254902, 0.25882354, 0.24705882, 1)
+level_to_load = null
 
 [connection signal="restart" from="Player_Shape" to="CanvasGroup/Canvas" method="_on_player_shape_restart"]
