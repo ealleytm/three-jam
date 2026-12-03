@@ -103,7 +103,7 @@ func calculate_area(mesh_vertices: PackedVector2Array) -> float:
 		var p = (q - 1 + num_vertices) % num_vertices
 		result += mesh_vertices[q].cross(mesh_vertices[p])
 	
-	mass = clamp(int(abs(result / 1000)), 6, 15)
+	mass = clamp(int(abs(result / 1000)), 10, 15)
 	print(mass)
 	return result * 0.5
 

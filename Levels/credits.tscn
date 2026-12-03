@@ -1,15 +1,11 @@
 [gd_scene format=3 uid="uid://d01bpsvv5d0vy"]
 
-[ext_resource type="Script" uid="uid://deolv0th6rw1t" path="res://cutscene.gd" id="1_7qx3r"]
-[ext_resource type="PackedScene" uid="uid://03dsywy7xjd" path="res://Levels/Level8.tscn" id="2_3x5pu"]
 [ext_resource type="Theme" uid="uid://dqtwmr0b2w1cx" path="res://new_theme.tres" id="3_yw7nb"]
 [ext_resource type="FontFile" uid="uid://bfx7qk4qwioqx" path="res://Plaster-Regular.ttf" id="4_2dhbx"]
 
 [node name="Cutscene" type="Node2D" unique_id=230273653]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2146461471]
-script = ExtResource("1_7qx3r")
-level_to_load = ExtResource("2_3x5pu")
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1071535363]
 anchors_preset = 15

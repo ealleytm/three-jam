@@ -115,6 +115,7 @@ func handle_click():
 			accepting_input = false
 			await shape_named
 			build_new_polygon()
+			NameTracker.append_new_shape(points, shape_name)
 			player.start_new_shape(points, shape_name)
 			visible = false
 			reset()
